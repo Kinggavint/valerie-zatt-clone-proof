@@ -5418,6 +5418,20 @@
      }
     },
     {
+     "type": "rich",
+     "kind": "faq",
+     "html": "<section class=\"vz-faq\"><h3>What areas does Valerie Zatt serve?</h3><p>Valerie works with buyers and sellers across the San Diego coast, including La Jolla, Pacific Beach, Del Mar, Encinitas, Point Loma, Solana Beach and Cardiff by the Sea.</p><h3>Which brokerage is Valerie with?</h3><p>Valerie is a Broker Associate with Compass. Her California DRE license number is 01444780.</p><h3>Where is Valerie's office?</h3><p>Her office is at 7863 Girard Avenue #210, La Jolla, CA 92037.</p><h3>Does Valerie help both buyers and sellers?</h3><p>Yes. She represents both buyers and sellers of coastal San Diego homes and condos.</p><h3>How can I find out what my home is worth?</h3><p>Use the Home Valuation page on this site to request a value estimate, or call Valerie at (858) 882-7932.</p><h3>How do I search for homes for sale?</h3><p>Use Browse Homes on this site, or open any neighborhood guide and follow the link to that area's current listings.</p></section>",
+     "font": "dark",
+     "bg": "light",
+     "image": false,
+     "bgimg": null,
+     "bgalt": "",
+     "css": {
+      "color": "#000",
+      "bgcolor": "#ffffff"
+     }
+    },
+    {
      "font": "dark",
      "bg": "light",
      "image": false,

@@ -193,7 +193,7 @@ def share_block(p, s):
 
 def r_rich(s, p):
     k = s.get('kind')
-    cls = {'post': 'prose prose--post', 'hood': 'prose prose--hood', 'text': 'prose prose--wide'}.get(k, 'prose prose--wide')
+    cls = {'post': 'prose prose--post', 'hood': 'prose prose--hood', 'text': 'prose prose--wide', 'faq': 'prose prose--faq'}.get(k, 'prose prose--wide')
     bg = s.get('css', {}).get('bgcolor', '#fff')
     share = share_block(p, s) if (k == 'post' and p) else ''
     return f'<section class="sec sec--rich" style="background-color:{bg}"><div class="wrap"><div class="{cls}">{fix_html(s["html"])}{share}</div></div></section>'
@@ -330,15 +330,22 @@ def r_gallery(s, p):
     return '<section class="sec gallery"><div class="wrap gallery__grid">' + ''.join(img(i['img'], i['alt']) for i in s['items']) + '</div></section>'
 
 def r_blog_list(s, p):
+    heads = {}
+    for pp in C['pages']:
+        for ss in pp['sections']:
+            if ss['type'] == 'blog_slider':
+                for it in ss['items']: heads[it['href']] = it['title']
     cards = []
     for n, path in enumerate(C['blog_order']):
         bp = PAGES.get(path)
         if not bp: continue
         intro = bp['sections'][0] if bp['sections'] else {}
         tag = BLOG_TAGS.get(path, '')
-        cards.append(f'<a class="bcard" href="{u(path)}" data-tag="{E(tag)}">{img(intro.get("img"), intro.get("alt",""))}<div class="bcard__body">{("<span class=tag>"+E(tag)+"</span>") if tag else ""}<p class="bcard__date">{E(intro.get("desc",""))}</p><h3>{E(intro.get("title",""))}</h3><span class="bcard__more">Read more</span></div></a>')
+        head = heads.get(path) or intro.get("title", "")
+        tg = f'<span class="bl-item__tag">{E(tag)}</span>' if tag else ''
+        cards.append(f'<a class="bl-item" href="{u(path)}" data-tag="{E(tag)}"><div class="bl-item__img">{img(intro.get("img"), intro.get("alt",""))}{tg}</div><div class="bl-item__body"><p class="bl-item__date">{E(intro.get("desc",""))}</p><h3 class="bl-item__title">{E(head)}</h3><span class="bl-item__more">Read more</span></div></a>')
     cats = ''.join(f'<li><button type="button" data-cat="{c}"{" class=is-on" if c=="All" else ""}>{c}</button></li>' for c in ['All', 'Lifestyle', 'Real Estate'])
-    return f'''<section class="sec bloglist" id="main-content"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2><p>{E(s['text'])}</p><ul class="cats">{cats}</ul></div>
+    return f'''<section class="sec bloglist" id="main-content"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2><p class="bloglist__lead">{E(s['text'])}</p><ul class="cats">{cats}</ul></div>
 <div class="bloglist__grid" data-paginate="6">{''.join(cards)}</div><nav class="pager" aria-label="Blog pages"></nav></div></section>'''
 
 def r_hood_list(s, p):

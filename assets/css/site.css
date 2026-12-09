@@ -660,3 +660,92 @@ body .sec--rich:has(.prose--post){padding:136px 0}
 /* v3: work-with band on non-property pages is shorter on live (894 / 696) */
 body:not([class*="page-properties"]) .workwith{padding-top:119px;padding-bottom:119px}
 @media (max-width:767px){body:not([class*="page-properties"]) .workwith{padding-top:74px;padding-bottom:74px}}
+/* v3 /blog list like live */
+.bloglist{padding:136px 0}
+.bloglist .wrap{max-width:1440px;padding:0 62px}
+.bloglist .sec-head{max-width:860px;margin:0 auto}
+.bloglist .pretitle{font-size:12px;line-height:16px;margin:0 0 19px}
+.bloglist .h2{padding-top:10px;line-height:59.8px;margin:0 0 32px}
+.bloglist__lead{font-size:16px;line-height:22px;margin:0}
+.bloglist .cats{margin:62px 0 0;gap:0}
+.bloglist .cats button{border:0;border-radius:0;background:none;color:#000;padding:0 16px;height:23px;font-size:14px;letter-spacing:0;text-transform:none}
+.bloglist .cats button.is-on{background:none;color:#000;text-decoration:underline;text-underline-offset:6px}
+.bloglist__grid{display:grid;grid-template-columns:1fr 1fr;gap:88px 32px;margin-top:60px;max-width:1316px;margin-left:auto;margin-right:auto}
+.bl-item{display:grid;grid-template-columns:313px 1fr;gap:18px;align-items:center;color:#000;text-decoration:none}
+.bl-item[hidden]{display:none}
+.bl-item__img{position:relative;height:320px;overflow:hidden}
+.bl-item__img img{width:100%;height:100%;object-fit:cover;display:block}
+.bl-item__tag{position:absolute;top:16px;left:16px;background:#000;color:#fff;font-size:10px;line-height:14px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px}
+.bl-item__date{font-size:12px;line-height:16px;margin:0 0 8px}
+.bl-item__title{font-size:20px;line-height:26px;margin:0 0 14px;padding-bottom:32px}
+.bl-item__more{font-size:12px;line-height:12px;text-transform:uppercase;letter-spacing:.1em}
+.bl-item[data-pos="0"],.bl-item[data-pos="3"]{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:32px}
+.bl-item[data-pos="0"] .bl-item__img,.bl-item[data-pos="3"] .bl-item__img{height:485px}
+.bl-item[data-pos="0"] .bl-item__title,.bl-item[data-pos="3"] .bl-item__title{font-size:32px;line-height:35.84px;padding-bottom:20px}
+.bl-item[data-pos="3"] .bl-item__img{order:2}
+.bloglist .pager{gap:0;margin-top:40px;align-items:center}
+.bloglist .pager button{border:0;border-radius:0;background:none;color:#000;width:40px;height:40px;margin:0 10px;padding:0;font-size:16px;letter-spacing:0;text-transform:none;cursor:pointer}
+.bloglist .pager button.is-on{background:none;color:#000;text-decoration:underline;text-underline-offset:6px}
+.bloglist .pager button:disabled{opacity:.35;cursor:default}
+.bloglist .pager .pg-gap{width:40px;text-align:center;margin:0 10px}
+@media (max-width:1024px){
+ .bloglist__grid{grid-template-columns:1fr}
+ .bl-item,.bl-item[data-pos="0"],.bl-item[data-pos="3"]{grid-template-columns:1fr;gap:24px;grid-column:auto}
+ .bl-item__img,.bl-item[data-pos="0"] .bl-item__img,.bl-item[data-pos="3"] .bl-item__img{height:auto;aspect-ratio:358/292;order:0}
+}
+@media (max-width:767px){
+ .bloglist{padding:100px 0}
+ .bloglist .wrap{padding:0 16px}
+ .bloglist .h2{font-size:32px;line-height:40px}
+ .bloglist__grid{gap:48px}
+ .bl-item__title,.bl-item[data-pos="0"] .bl-item__title,.bl-item[data-pos="3"] .bl-item__title{font-size:24px;line-height:30px;padding-bottom:16px}
+}
+/* v3 home: FAQ headings, stats, blog 1 large + 3 small, testimonials peek */
+.prose--faq{max-width:none}
+.sec--rich:has(.prose--faq) .wrap{max-width:1440px;padding:0 62px}
+.sec--rich:has(.prose--faq){padding:136px 0}
+.vz-faq h3{font-size:42px;line-height:47.88px;margin:0 0 26.656px;font-weight:400}
+.vz-faq p{font-size:16px;line-height:22.08px;margin:0 0 26.656px}
+.stat__icon{width:70px;height:70px;margin:0 auto 30px;object-fit:contain}
+.stats__list{gap:16px}
+.stat{padding:15px;min-height:298px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stat__value{margin-bottom:16px}
+body .sec.stats{padding-top:96px;padding-bottom:96px}
+.bslide{grid-template-columns:744px 1fr;grid-template-rows:repeat(3,auto);gap:32px 16px;align-content:start}
+.bslide .bcard:first-child{grid-row:1/4}
+.bslide .bcard:first-child .bcard__img img{aspect-ratio:auto;height:510px;margin-bottom:18px}
+.bslide .bcard:first-child .bcard__title{font-size:32px;line-height:35.84px}
+.bslide .bcard:not(:first-child){display:grid;grid-template-columns:211px 1fr;gap:16px;align-items:start}
+.bslide .bcard:not(:first-child) .bcard__img img{height:149px;aspect-ratio:auto;margin:0}
+.bslide .bcard:not(:first-child) .bcard__title{font-size:20px;line-height:26px}
+@media (max-width:1024px){.bslide{grid-template-columns:1fr;grid-template-rows:none}.bslide .bcard:first-child{grid-row:auto}.bslide .bcard:first-child .bcard__img img{height:auto;aspect-ratio:4/3}}
+@media (max-width:767px){.bslide .bcard:not(:first-child){grid-template-columns:1fr}.bslide .bcard:not(:first-child) .bcard__img img{height:auto;aspect-ratio:4/3}}
+/* v3 home heights to live (1440) */
+@media (min-width:1025px){
+ body.page-home .sec--rich:not(:has(.prose--faq)){min-height:690px;display:flex;align-items:center}
+ body.page-home .sec--rich:not(:has(.prose--faq)) .wrap{width:100%}
+ body.page-home .sec.cta{min-height:0}
+ body.page-home .sec.tiles{min-height:563px}
+ body.page-home .sec.agent{min-height:1002px}
+ body.page-home .sec.testimonials{min-height:1036px;display:flex;flex-direction:column;justify-content:center}
+ body.page-home .sec--rich:has(.prose--faq){padding-bottom:208px}
+ body.page-home .sec.valuation{min-height:900px;display:flex;flex-direction:column;justify-content:center}
+ body.page-home .sec.hoods{min-height:1001px}
+}
+@media (max-width:767px){
+ .sec--rich:has(.prose--faq){padding:100px 0 152px}
+ .sec--rich:has(.prose--faq) .wrap{padding:0 16px}
+ .vz-faq h3{font-size:28px;line-height:34px;margin-bottom:20px}
+ .bslide .bcard:not(:first-child){grid-template-columns:130px 1fr;gap:16px;align-items:center}
+ .bslide .bcard:not(:first-child) .bcard__img img{height:100px;aspect-ratio:auto}
+ .bslide .bcard:first-child .bcard__title{font-size:24px;line-height:30px}
+ .bslide{gap:20px}
+}
+@media (max-width:767px){
+ body .sec.stats{padding-top:48px;padding-bottom:48px}
+ .stats__list{grid-template-columns:repeat(2,1fr)!important;gap:16px}
+ .stat{min-height:178px;padding:12px}
+ .stat__icon{width:48px;height:48px;margin-bottom:12px}
+ .stat__value{font-size:32px;line-height:36px;margin-bottom:8px}
+ .stat__desc{font-size:13px}
+}

@@ -31,8 +31,17 @@
       var pages=Math.max(1,Math.ceil(list.length/per)); if(page>=pages)page=0;
       cards.forEach(function(c){c.hidden=true});
       list.slice(page*per,page*per+per).forEach(function(c){c.hidden=false});
+      list.slice(page*per,page*per+per).forEach(function(c,k){c.dataset.pos=k;});
       pager.innerHTML='';
-      for(var p=0;p<pages;p++){var x=d.createElement('button');x.type='button';x.textContent=p+1;if(p===page)x.className='is-on';(function(p){x.addEventListener('click',function(){page=p;draw();grid.scrollIntoView({behavior:'smooth'})})})(p);pager.appendChild(x);}
+      function mk(txt,target,cls,dis,label){var x=d.createElement('button');x.type='button';x.innerHTML=txt;if(cls)x.className=cls;if(label)x.setAttribute('aria-label',label);if(dis){x.disabled=true;}else if(target!==null){x.addEventListener('click',function(){page=target;draw();grid.scrollIntoView({behavior:'smooth'})});}return x;}
+      pager.appendChild(mk('&laquo;',page-1,'pg-arrow',page===0,'Previous page'));
+      var last=pages-1,gap=false;
+      for(var p=0;p<pages;p++){
+        var show=p===0||p===last||Math.abs(p-page)<=1||(page<=1&&p<=2)||(page>=last-1&&p>=last-2);
+        if(!show){if(!gap){var e=d.createElement('span');e.className='pg-gap';e.textContent='\u2026';pager.appendChild(e);gap=true;}continue;}
+        gap=false;pager.appendChild(mk(p+1,p,p===page?'is-on':'',false));
+      }
+      pager.appendChild(mk('&raquo;',page+1,'pg-arrow',page===last,'Next page'));
     }
     d.querySelectorAll('.cats button').forEach(function(btn){btn.addEventListener('click',function(){
       d.querySelectorAll('.cats button').forEach(function(x){x.classList.remove('is-on')});btn.classList.add('is-on');cat=btn.dataset.cat;page=0;draw();});});
