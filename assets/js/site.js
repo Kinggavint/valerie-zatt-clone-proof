@@ -104,8 +104,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
   show();
   document.querySelectorAll('.pacc__head').forEach(function(h){h.addEventListener('click',function(){var a=h.parentNode,o=a.classList.toggle('is-open');h.setAttribute('aria-expanded',o);});});
-  document.querySelectorAll('.pacc').forEach(function(a,i){var first=a.parentNode.querySelector('.pacc')===a;a.classList.toggle('is-open',first);});
-  var d=document.querySelector('[data-collapse2]');
+    var d=document.querySelector('[data-collapse2]');
   if(d){var b=d.querySelector('[data-toggle2]');b.addEventListener('click',function(){var c=d.classList.toggle('is-collapsed');b.textContent=c?'Read More':'Read Less';});}
 })();
 

@@ -972,3 +972,17 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
 .pdesc__more p{font-size:16px;line-height:22.08px}
 @media (max-width:1024px){.pdesc{grid-template-columns:1fr}}
 @media (max-width:767px){body.page-contact .sec.contactf{padding-top:0;padding-bottom:0}body.page-contact .contactf h2{margin-bottom:12px}}
+/* v3 /testimonials cards like live: heavy quote glyph, READ MORE on its own line, rule at card bottom */
+.tl-item{border-bottom:1px solid rgba(0,0,0,.2);padding-top:38px}
+.tl-item::before{content:"";display:block;width:16px;height:14px;margin-bottom:24px;background:#000;-webkit-mask:url(../img/quote-glyph.svg) no-repeat center/contain;mask:url(../img/quote-glyph.svg) no-repeat center/contain}
+.tl-item__body{display:block}
+.tl-item__more{display:block;text-decoration:none;margin:24px 0 0;font-size:12px;letter-spacing:.5px;text-transform:uppercase;line-height:17px}
+.tl-item__more::after{content:"";display:inline-block;width:8px;height:12px;margin-left:10px;vertical-align:-2px;background:#1a1a1a;-webkit-mask:url(../img/chevron-right.svg) no-repeat center/contain;mask:url(../img/chevron-right.svg) no-repeat center/contain}
+.tl-item::before{position:absolute;top:0;left:0;margin-bottom:0}
+/* v3 neighborhood share row like live: black round icons, SHARE label */
+.nshare{margin-top:48px}
+.nshare .post-share__list a{background:#000;color:#fff;border-radius:50%}
+.nshare .post-share__list svg{width:16px;height:16px}
+.npoi__title{text-transform:none}
+.npoi__chip{text-transform:none;letter-spacing:0;font-size:14px;border-radius:16px;padding:8px 16px}
+.form label.form__consent{text-transform:none;letter-spacing:0;font-weight:400}

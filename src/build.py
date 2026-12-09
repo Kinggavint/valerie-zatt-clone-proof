@@ -195,7 +195,9 @@ def r_rich(s, p):
     k = s.get('kind')
     cls = {'post': 'prose prose--post', 'hood': 'prose prose--hood', 'text': 'prose prose--wide', 'faq': 'prose prose--faq'}.get(k, 'prose prose--wide')
     bg = s.get('css', {}).get('bgcolor', '#fff')
-    share = share_block(p, s) if (k == 'post' and p) else ''
+    share = share_block(p, s) if (k in ('post', 'hood') and p) else ''
+    if k == 'hood' and share:
+        share = re.sub(r'<li><a [^>]*linkedin.*?</li>', '', share).replace('class="post-share"', 'class="post-share nshare"')
     return f'<section class="sec sec--rich" style="background-color:{bg}"><div class="wrap"><div class="{cls}">{fix_html(s["html"])}{share}</div></div></section>'
 
 def r_standard_cta(s, p):
@@ -530,7 +532,7 @@ def detail_body(card, d, slug):
     tabbar = f'<nav class="ptabs" aria-label="Property sections"><div class="wrap ptabs__in"><ul><li><a href="#description">Description</a></li><li><a href="#overview">Overview</a></li><li><a href="#features-amenities">Features &amp; Amenities</a></li></ul><a class="btn btn--dark btn--sm" href="{u('/contact')}"><span>Let\'s Connect</span></a></div></nav>'
     tabs = tabbar + f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
     gmap = f'https://www.google.com/maps?daddr={d["lat"]},{d["lng"]}' if d.get('lat') else ''
-    mp = '' if slug == 'bridge_sdmls-250045234' else f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box">{'' if slug == 'bridge_sdmls-250045234' else '<p>' + E(short) + '</p>'}{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
+    mp = '' if slug == 'bridge_sdmls-250045234' else f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box">{'' if slug == 'bridge_sdmls-250045234' else '<p>' + E(DTITLES.get(slug) or short) + '</p>'}{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
     hood = ''
     if d.get('hood'):
         hn = d['hood']['title'].replace('Explore ', '', 1); hi = HOODS.get(hn)
