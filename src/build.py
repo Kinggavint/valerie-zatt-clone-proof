@@ -583,7 +583,7 @@ write('/sitemap', page_html('Sitemap | Valerie Zatt', 'All pages on the Valerie 
 # 404
 write('/404-tmp', page_html('Page not found | Valerie Zatt', '', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Page Not Found</h1></div></section><section class="sec" id="main-content"><div class="wrap prose center"><p>The page you are looking for is not here.</p>{btn("Back Home", "/")}</div></section>', '/404'))
 shutil.move(os.path.join(ROOT, '404-tmp', 'index.html'), os.path.join(ROOT, '404.html')); os.rmdir(os.path.join(ROOT, '404-tmp'))
-open(os.path.join(ROOT, 'robots.txt'), 'w').write('# Proof preview. Do not index.\nUser-agent: *\nDisallow: /\n')
+open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
 open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
 json.dump(sorted(built), open(os.path.join(ROOT, 'src', 'built-pages.json'), 'w'), indent=1)
 print(len(built), 'pages built')

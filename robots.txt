@@ -1,3 +1,2 @@
-# Proof preview. Do not index.
 User-agent: *
 Disallow: /
