@@ -986,3 +986,11 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
 .npoi__title{text-transform:none}
 .npoi__chip{text-transform:none;letter-spacing:0;font-size:14px;border-radius:16px;padding:8px 16px}
 .form label.form__consent{text-transform:none;letter-spacing:0;font-weight:400}
+.tl-item__author{margin-top:84px}
+/* v3 property description: keep the full text rendered (live keeps it in the DOM at opacity 0) so paragraph text matches live */
+.pdesc__more{position:relative}
+.pdesc__more.is-collapsed .pdesc__full{display:block;position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none}
+.pdesc__more:not(.is-collapsed) .pdesc__short{display:none}
+/* v3 home: Recent blog posts 1253 at 390, What areas FAQ 1011 at 1440 */
+@media (max-width:767px){body.page-home .sec.blogs{padding-top:24px;padding-bottom:24px}}
+@media (min-width:768px){body.page-home .sec--rich:has(.prose--faq){padding-bottom:136px}}
