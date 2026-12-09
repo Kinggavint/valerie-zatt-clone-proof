@@ -893,3 +893,6 @@ body .site-footer__legal{padding-top:62px}
  body .site-footer__legal{padding-top:47px}
 }
 @media (min-width:768px){body .site-footer__legal{margin-top:49px}}
+/* v3 keep inactive slides/cards in the rendered text (headings stay in the DOM); inert + transparent */
+.bslide,.hcard{visibility:visible;pointer-events:none}
+.bslide.is-active,.hcard.is-on{pointer-events:auto}

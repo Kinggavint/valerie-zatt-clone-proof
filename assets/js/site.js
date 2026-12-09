@@ -19,7 +19,7 @@
   d.querySelectorAll('[data-hoods]').forEach(function(s){
     s.querySelectorAll('.hoods__list button').forEach(function(btn){btn.addEventListener('click',function(){
       s.querySelectorAll('.hoods__list button,.hcard').forEach(function(x){x.classList.remove('is-on')});
-      btn.classList.add('is-on');s.querySelector('.hcard[data-i="'+btn.dataset.i+'"]').classList.add('is-on');});});
+      s.querySelectorAll('.hcard').forEach(function(x){x.inert=true});btn.classList.add('is-on');var hc=s.querySelector('.hcard[data-i="'+btn.dataset.i+'"]');hc.classList.add('is-on');hc.inert=false;});});
   });
   d.querySelectorAll('[data-collapse]').forEach(function(t){
     var btn=t.parentNode.querySelector('[data-toggle]'); if(t.scrollHeight<400){btn&&btn.remove();return;}
@@ -123,7 +123,7 @@ document.querySelectorAll('.pf-toggle').forEach(function(btn){
 /* home: blog carousel (4 posts per slide, all posts) */
 document.querySelectorAll('[data-bslider]').forEach(function(s){
   var sl=s.querySelectorAll('.bslide'),i=0;
-  function go(n){sl[i].classList.remove('is-active');i=(n+sl.length)%sl.length;sl[i].classList.add('is-active');}
+  function go(n){sl[i].classList.remove('is-active');sl[i].inert=true;i=(n+sl.length)%sl.length;sl[i].classList.add('is-active');sl[i].inert=false;}
   var sec=s.closest('section');
   sec.querySelector('[data-bprev]').addEventListener('click',function(){go(i-1)});
   sec.querySelector('[data-bnext]').addEventListener('click',function(){go(i+1)});

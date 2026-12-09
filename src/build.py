@@ -243,7 +243,7 @@ def r_home_valuation(s, p):
 
 def r_hood_slider(s, p):
     lst = ''.join(f'<li><button type="button" data-i="{n}"{" class=is-on" if n==0 else ""}>{E(i["name"])}</button></li>' for n, i in enumerate(s['items']))
-    cards = ''.join(f'<article class="hcard{" is-on" if n==0 else ""}" data-i="{n}">{img(i["img"], i["alt"])}<div class="hcard__box"><h3>Explore {E(i["name"])}</h3><p>{E(i["coords"] or HOOD_COORDS.get(i["name"], ""))}</p><a href="{u(i["href"])}">Read More</a></div></article>' for n, i in enumerate(s['items']))
+    cards = ''.join(f'<article class="hcard{" is-on" if n==0 else ""}" data-i="{n}"{"" if n==0 else " inert"}>{img(i["img"], i["alt"])}<div class="hcard__box"><h3>Explore {E(i["name"])}</h3><p>{E(i["coords"] or HOOD_COORDS.get(i["name"], ""))}</p><a href="{u(i["href"])}">Read More</a></div></article>' for n, i in enumerate(s['items']))
     b = ''.join(btn(x['text'], x['href']) for x in s['buttons'])
     return f'''<section class="sec hoods" data-hoods><div class="wrap"><div class="sec-head"><p class="pretitle pretitle--line">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2></div>
 <div class="hoods__grid"><div class="hoods__list"><ul>{lst}</ul><div class="btns">{b}</div></div><div class="hoods__cards">{cards}</div></div></div></section>'''
@@ -258,7 +258,7 @@ def r_blog_slider(s, p):
         for i in items[k:k+4]:
             tag = f'<span class="bcard__tag">{E(i["tag"])}</span>' if i.get('tag') else ''
             cards += f'<a class="bcard" href="{u(i["href"])}"><div class="bcard__img">{img(i["img"], i["alt"])}{tag}</div><h3 class="bcard__title">{E(i["title"])}</h3></a>'
-        slides += f'<div class="bslide{" is-active" if k == 0 else ""}">{cards}</div>'
+        slides += f'<div class="bslide{" is-active" if k == 0 else ""}"{"" if k == 0 else " inert"}>{cards}</div>'
     return f'''<section class="sec blogs"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2></div>
 <div class="bcarousel" data-bslider><div class="bcarousel__track">{slides}</div></div><div class="bcarousel__foot"><div class="btns">{b}</div><div class="bcarousel__arrows"><button class="arrow arrow--prev" type="button" aria-label="Previous blog posts" data-bprev></button><button class="arrow arrow--next" type="button" aria-label="Next blog posts" data-bnext></button></div></div></div></section>'''
 
