@@ -8,7 +8,10 @@
   window.addEventListener('scroll',function(){h.classList.toggle('is-fixed',window.scrollY>200)},{passive:true});
   d.querySelectorAll('[data-slider]').forEach(function(s){
     var sl=s.querySelectorAll('.tslide'),i=0;
-    function go(n){sl[i].classList.remove('is-active');i=(n+sl.length)%sl.length;sl[i].classList.add('is-active');}
+    var list=s.querySelector('.tslider__list'),tr=s.querySelector('.tslider__track');
+    function place(){var w=sl[0].getBoundingClientRect().width,g=16;list.style.transform='translateX('+((tr.clientWidth-w)/2-i*(w+g))+'px)';}
+    function go(n){sl[i].classList.remove('is-active');i=(n+sl.length)%sl.length;sl[i].classList.add('is-active');place();}
+    window.addEventListener('resize',place);place();
     s.querySelector('.arrow--prev').addEventListener('click',function(){go(i-1)});
     s.querySelector('.arrow--next').addEventListener('click',function(){go(i+1)});
     setInterval(function(){go(i+1)},8000);

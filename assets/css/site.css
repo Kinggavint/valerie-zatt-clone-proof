@@ -807,3 +807,22 @@ body.page-about .sec.bio{padding:136px 0}
 .npoi__name{display:block}.npoi__addr{display:block;font-size:12px;opacity:.7}
 @media (max-width:767px){.poi{padding:100px 0}.poi .wrap{padding:0 16px}.nscores{gap:24px;flex-direction:column;align-items:flex-start}}
 @media (max-width:900px){.tlist__grid{grid-template-columns:1fr;gap:32px}}
+/* v3: neighborhood intro box on phones to live's 378 */
+@media (max-width:767px){
+ .intro__hoodbox{padding:24px 20px 24px;min-height:0}
+ .intro__hoodbox .h1{padding-top:0;margin-bottom:21px}
+ .intro__hoodbox .intro__down{margin-top:32px}
+}
+/* v3 home testimonials: several slides visible, active centered, neighbors faded */
+.tslider{display:block;position:relative}
+.tslider .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.tslider .arrow--prev{left:0}.tslider .arrow--next{right:0}
+.tslider__track{display:block;overflow:hidden;min-height:0;position:relative}
+.tslider__list{display:flex;gap:16px;transition:transform .5s ease}
+.tslide{grid-area:auto;flex:0 0 min(994px,100%);opacity:.3;visibility:visible;padding:72px 113px 0;box-sizing:border-box}
+.tslide.is-active{opacity:1}
+.tslide blockquote{font-family:var(--head);font-size:32px;line-height:35.84px;margin:0 0 32px}
+.tslide figcaption{font-size:14px;line-height:19.32px;letter-spacing:0;text-transform:none;font-weight:400}
+@media (max-width:767px){.tslide{padding:48px 24px 0;flex-basis:100%}.tslide blockquote{font-size:20px;line-height:26px}.tslider .arrow{display:none}}
+.testimonials__in{max-width:1440px}
+@media (max-width:767px){body.page-home .sec.testimonials{min-height:759px}.tslide{padding:32px 8px 0}.tslide blockquote{font-size:17px;line-height:24px;margin-bottom:20px}}

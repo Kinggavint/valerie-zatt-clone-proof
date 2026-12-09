@@ -228,7 +228,7 @@ def r_testimonials_slider(s, p):
     b = ''.join(btn(x['text'], x['href'], 'outline-light') for x in s['buttons'])
     return f'''<section class="sec testimonials"{bgstyle(s)}><div class="wrap testimonials__in">
   <p class="pretitle pretitle--line">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2>
-  <div class="tslider" data-slider><button class="arrow arrow--prev" type="button" aria-label="Previous testimonial"></button><div class="tslider__track"><span class="quote-mark" aria-hidden="true">&#8220;</span>{slides}</div><button class="arrow arrow--next" type="button" aria-label="Next testimonial"></button></div>
+  <div class="tslider" data-slider><button class="arrow arrow--prev" type="button" aria-label="Previous testimonial"></button><div class="tslider__track"><div class="tslider__list">{slides}</div></div><button class="arrow arrow--next" type="button" aria-label="Next testimonial"></button></div>
   <div class="btns btns--center">{b}</div></div></section>'''
 
 def r_home_valuation(s, p):
