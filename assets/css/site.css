@@ -966,3 +966,9 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
  body.page-neighborhoods-del-mar main>section:nth-of-type(2){min-height:2624px}
  body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:2399px}
 }
+/* v3 property description like live: 300px highlight at 20/26, body 16/22.08 */
+.pdesc{grid-template-columns:300px 1fr}
+.pdesc__hl{font-size:20px;line-height:26px}
+.pdesc__more p{font-size:16px;line-height:22.08px}
+@media (max-width:1024px){.pdesc{grid-template-columns:1fr}}
+@media (max-width:767px){body.page-contact .sec.contactf{padding-top:0;padding-bottom:0}body.page-contact .contactf h2{margin-bottom:12px}}
