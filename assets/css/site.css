@@ -915,3 +915,25 @@ body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";d
 .prose--post ul,.prose--post ol{line-height:22.08px}
 /* v3 blog posts: our font runs narrower than live's CompassSans; widen the tracking so lines wrap like live */
 .prose--post p,.prose--post li{letter-spacing:.4px;word-spacing:2px}
+/* v3 home: neighborhood names show 7 at a time with arrows; section heights like live */
+.hoods__list li[hidden]{display:none}
+.hoods__arrows{display:flex;gap:16px;margin-top:24px}
+@media (min-width:768px){body.page-home main>section:nth-of-type(3){min-height:0;height:300px;padding-top:0;padding-bottom:0;display:flex;flex-direction:column;justify-content:center}}
+@media (max-width:767px){
+ body.page-home main>section:nth-of-type(2){min-height:1032px}
+ body.page-home main>section:nth-of-type(3){min-height:332px}
+ body.page-home main>section:nth-of-type(4){min-height:1361px}
+ body.page-home main>section:nth-of-type(7){min-height:548px}
+ body.page-home main>section:nth-of-type(10){min-height:1016px}
+}
+.hoods__list{position:relative}
+.hoods__arrows{position:absolute;right:0;bottom:7px;margin:0;gap:12px}
+.hoods__arrows .arrow{display:block}
+@media (max-width:767px){
+ .hoods__list li button{padding-top:4px;padding-bottom:4px}
+ .hoods__list li{height:34px;overflow:hidden}
+ body.page-home .hoods .sec-head{margin-bottom:32px}
+ .hcard img{aspect-ratio:16/9}
+ .hcard__box{padding:20px 24px}
+}
+@media (max-width:767px){body.page-home .sec.hoods{min-height:984px}}

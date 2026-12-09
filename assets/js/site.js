@@ -164,3 +164,13 @@ document.querySelectorAll('[data-bslider]').forEach(function(s){
     if(a.dataset.pg)show(+a.dataset.pg);else if(a.parentNode.className==='pg-prev')show(cur-1);else show(cur+1);});
   show(1);
 })();
+
+(function(){
+  var ul=document.querySelector('[data-hood-names]');if(!ul)return;
+  var li=[].slice.call(ul.children),n=li.length,show=7,start=0;
+  function render(){li.forEach(function(x,i){var k=(i-start+n)%n;x.hidden=k>=show;x.style.order=k;});}
+  var sec=ul.closest('.hoods__list');
+  sec.querySelector('[data-hood-prev]').addEventListener('click',function(){start=(start-1+n)%n;render();});
+  sec.querySelector('[data-hood-next]').addEventListener('click',function(){start=(start+1)%n;render();});
+  ul.style.display='flex';ul.style.flexDirection='column';render();
+})();
