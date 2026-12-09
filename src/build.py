@@ -43,7 +43,13 @@ def bgstyle(s, default_overlay='rgba(0,0,0,.4)'):
     css = s.get('css', {})
     bgimg = s.get('bgimg') or css.get('bgurl')
     ov = css.get('overlay', default_overlay)
-    bg = css.get('bgcolor', '#fff')
+    bg = css.get('bgcolor') or ('#000' if s.get('bg') == 'dark' else '#fff')
+    if s.get('bg') == 'dark' and bg.lower() in ('#fff', '#ffffff') and not bgimg: bg = '#000'
+    col = css.get('color') or ('#fff' if s.get('font') == 'light' else '#000')
+    if bg.lower() in ('#fff', '#ffffff', '#f1f1f1') and not bgimg and col.lower() in ('#fff', '#ffffff', '#c0c0c0'): col = '#000'
+    if bgimg:
+        return f' style="color:{col};background-color:{bg};background-image:linear-gradient({ov},{ov}),url({u(bgimg)})"'
+    return f' style="color:{col};background-color:{bg}"'
     if bgimg:
         return f' style="background-color:{bg};background-image:linear-gradient({ov},{ov}),url({u(bgimg)})"'
     return f' style="background-color:{bg}"'
