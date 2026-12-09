@@ -622,3 +622,41 @@ body[class*="page-properties-"] .phood__box{bottom:136px}
  body.page-properties .pitem__label{font-size:12px;line-height:16px;margin:0 0 8px}
  body.page-properties .pitem__desc{line-height:22px;min-height:110px;max-height:110px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;margin:0 0 24px}
 }
+/* v3 blog post: hero img, subtitle, body typography, share */
+.intro--post{justify-content:flex-end;overflow:hidden}
+.intro--post .intro__bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.intro--post .intro__shade{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:0}
+.intro--post::after{bottom:110px;height:0}
+.intro__postbox{min-height:0;justify-content:flex-start;padding:40px 32px 32px}
+.intro__postbox .h-post{font-size:52px;line-height:59.8px}
+.intro__sub{margin-top:32px;font-size:16px;line-height:22px;color:#fff}
+.intro__postbox .intro__down{margin-top:56px}
+body .sec--rich:has(.prose--post){padding:136px 0}
+.prose--post{max-width:870px}
+.prose--post p{font-size:16px;line-height:22.08px;margin:0 0 26.656px}
+.prose--post h2{font-size:52px;line-height:59.8px;margin:0 0 26.656px}
+.prose--post h3{font-size:42px;line-height:47.88px;margin:0 0 26.656px}
+.prose--post ul,.prose--post ol{padding-left:0;margin:0 0 26.656px 26.656px}
+.prose--post li{margin-bottom:13.328px;line-height:22.08px}
+.post-share{margin-top:112px;display:flex;align-items:center;gap:16px;min-height:40px}
+.post-share__title{font-family:var(--head);font-size:14px;line-height:20px;font-weight:300;margin:0;letter-spacing:.04em}
+.post-share__list{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.post-share__list a{display:flex;width:40px;height:40px;align-items:center;justify-content:center;color:#000}
+.post-share__list svg{width:20px;height:20px;fill:currentColor}
+@media (max-width:767px){
+ .intro--post{padding:0 16px}
+ .intro__postbox{padding:24px 20px}
+ .intro__postbox .h-post{font-size:32px;line-height:40px}
+ .intro__sub{margin-top:15px}
+ .intro__postbox .intro__down{margin-top:32px}
+ body .sec--rich:has(.prose--post){padding:100px 0}
+ .prose--post h2{font-size:32px;line-height:40px}
+ .prose--post h3{font-size:28px;line-height:34px}
+ .post-share{margin-top:64px}
+}
+.prose--post .post-share__list{margin:0;padding:0}
+.prose--post .post-share__list li{margin:0}
+.prose--post li,.prose--post ul,.prose--post ol{font-size:16px}
+/* v3: work-with band on non-property pages is shorter on live (894 / 696) */
+body:not([class*="page-properties"]) .workwith{padding-top:119px;padding-bottom:119px}
+@media (max-width:767px){body:not([class*="page-properties"]) .workwith{padding-top:74px;padding-bottom:74px}}

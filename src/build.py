@@ -157,7 +157,10 @@ def r_intro(s, p):
     image = s.get('img') or s.get('bgimg') or s.get('css', {}).get('bgurl')
     if k == 'blog':
         image = s.get('img') or image
-        return f'''<section class="intro intro--post"{bg_inline(image, s)}><div class="intro__postbox"><h1 class="h-post">{E(s['title'])}</h1>{INTRO_DOWN_SRC}</div><p class="intro__date wrap">{E(s['desc'])}</p></section>'''
+        sub = POSTSUB.get(p['path'], '') if p else ''
+        subh = f'<div class="intro__sub">{E(sub)}</div>' if sub else ''
+        himg = f'<img class="intro__bgimg" src="{u(image)}" alt="{E(s.get("alt") or "")}" decoding="async">' if image else ''
+        return f'''<section class="intro intro--post" style="background-color:#1a1a1a">{himg}<div class="intro__shade"></div><div class="intro__postbox"><h1 class="h-post">{E(s['title'])}</h1>{subh}{INTRO_DOWN_SRC}</div><p class="intro__date wrap">{E(s['desc'])}</p></section>'''
     if k == 'hood':
         down = re.search(r'<a class="intro__down".*?</a>', INTRO_DOWN_SRC).group(0)
         return f'''<section class="intro intro--hood"{bg_inline(image, s)}><div class="intro__hoodbox"><p class="pretitle">{E(s['pretitle'])}</p><h1 class="h1">{E(s['title'])}</h1><p class="intro__coords">{E(s['desc'])}</p>{down}</div></section>'''
@@ -169,11 +172,31 @@ def bg_inline(image, s):
         return f' style="background-image:linear-gradient({ov},{ov}),url({u(image)})"'
     return ' style="background-color:#1a1a1a"'
 
+POSTSUB = json.load(open(os.path.join(ROOT, 'src', 'post-subtitles.json')))
+SITE_ORIGIN = 'https://kinggavint.github.io'
+SHARE_ICONS = {
+ 'facebook': '<path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.6 2 14.4 2 11.9 2 10.2 3.5 10.2 6.3V8H7.5v3.3h2.7V22H14V11.3h2.8l.4-3.3z"/>',
+ 'twitter': '<path d="M4 4l6.8 9L4.2 20h1.9l5.6-6 4.4 6H20l-7.1-9.5L19.2 4h-1.9l-5.1 5.5L8.1 4zm2.6 1.4h1.2l9.6 13.2h-1.2z"/>',
+ 'envelope': '<path d="M3 6h18v12H3zm1.8 1.8v.4l7.2 5.200 7.200-5.200v-.4zm0 2.700v5.700h14.400v-5.700L12 15.700z"/>',
+ 'linkedin': '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/>'}
+def share_block(p, s):
+    from urllib.parse import quote
+    url = SITE_ORIGIN + u(p['path']) + '/'
+    desc = p.get('description') or ''
+    title = p.get('title') or ''
+    links = [('facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + quote(url, safe='') + '&quote=' + quote(desc)),
+             ('twitter', 'X', 'https://twitter.com/intent/tweet?url=' + quote(url, safe='') + '&text='),
+             ('envelope', 'Email', 'mailto:?subject=' + quote(title) + '&body=' + quote(desc + ' - ' + url)),
+             ('linkedin', 'LinkedIn', 'https://www.linkedin.com/shareArticle?mini=true&url=' + quote(url, safe='') + '&description=' + quote(desc))]
+    items = ''.join(f'<li><a href="{E(h)}" target="_blank" rel="noopener" aria-label="Share on {n}"><svg viewBox="0 0 24 24" aria-hidden="true">{SHARE_ICONS[k]}</svg></a></li>' for k, n, h in links)
+    return f'<div class="post-share"><h6 class="post-share__title">Share</h6><ul class="post-share__list">{items}</ul></div>'
+
 def r_rich(s, p):
     k = s.get('kind')
     cls = {'post': 'prose prose--post', 'hood': 'prose prose--hood', 'text': 'prose prose--wide'}.get(k, 'prose prose--wide')
     bg = s.get('css', {}).get('bgcolor', '#fff')
-    return f'<section class="sec sec--rich" style="background-color:{bg}"><div class="wrap"><div class="{cls}">{fix_html(s["html"])}</div></div></section>'
+    share = share_block(p, s) if (k == 'post' and p) else ''
+    return f'<section class="sec sec--rich" style="background-color:{bg}"><div class="wrap"><div class="{cls}">{fix_html(s["html"])}{share}</div></div></section>'
 
 def r_standard_cta(s, p):
     if not (s.get('title') or s.get('html') or s.get('img')): return ''
