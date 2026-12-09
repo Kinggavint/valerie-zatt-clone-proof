@@ -98,7 +98,7 @@
   var pages=Math.max(1,Math.ceil(imgs.length/per));
   document.querySelector('[data-prev]').addEventListener('click',function(){page=(page-1+pages)%pages;show();});
   document.querySelector('[data-next]').addEventListener('click',function(){page=(page+1)%pages;show();});
-  document.querySelector('[data-open-lightbox]').addEventListener('click',function(){lb.hidden=false;document.body.style.overflow='hidden';imgs.forEach(function(i){i.loading='eager';});});
+  var ob=document.querySelector('[data-open-lightbox]');if(ob)ob.addEventListener('click',function(){lb.hidden=false;document.body.style.overflow='hidden';imgs.forEach(function(i){i.loading='eager';});});
   function close(){lb.hidden=true;document.body.style.overflow='';}
   document.querySelector('[data-close-lightbox]').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
