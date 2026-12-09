@@ -749,3 +749,21 @@ body .sec.stats{padding-top:96px;padding-bottom:96px}
  .stat__value{font-size:32px;line-height:36px;margin-bottom:8px}
  .stat__desc{font-size:13px}
 }
+/* v3 about / contact / simple cta */
+.bio__text p{margin:0 0 22.08px;font-size:16px;line-height:22.08px}
+.bio__text[data-collapse].is-collapsed{max-height:397px}
+.form__consent{text-transform:none;letter-spacing:0}
+body.page-about .sec.bio{padding:136px 0}
+.simplecta .h2{margin:0}
+@media (min-width:1025px){
+ body.page-about .sec.bio{min-height:1310px}
+ body.page-about .sec--rich:nth-of-type(3){min-height:414px;display:flex;align-items:center}
+ body.page-about .sec--rich:nth-of-type(4){min-height:527px;display:flex;align-items:center}
+ body.page-about .sec.testimonials{min-height:1036px;display:flex;flex-direction:column;justify-content:center}
+ body.page-about .sec.simplecta{min-height:358px;display:flex;align-items:center}
+}
+@media (max-width:767px){
+ body.page-about .sec.bio{min-height:1736px}
+ body.page-about .sec--rich{min-height:496px}
+ body.page-about .sec.simplecta{min-height:381px}
+}

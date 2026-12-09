@@ -271,10 +271,12 @@ def r_work_with(s, p):
 def r_instagram(s, p):
     return ''
 
+BIO_HTML = ''.join(f'<p>{E(t)}</p>' for t in json.load(open(os.path.join(ROOT, 'src', 'about-bio.json'))))
+
 def r_agent_bio(s, p):
     rows = ''.join(f'<li><span class="label">{E(a)}</span><span>{contact_link(a, b)}</span></li>' for a, b in s['contact'])
     return f'''<section class="sec bio" id="main-content"><div class="wrap bio__grid"><div class="bio__photo">{img(s['img'], s['alt'])}</div>
-<div class="bio__body"><h2 class="h2">{E(s['name'])}</h2><p class="label">{E(s['position'])}</p><div class="prose bio__text" data-collapse>{fix_html(s['bio'])}</div><button type="button" class="readmore" data-toggle>Read More</button>{socials(s['socials'])}</div></div>
+<div class="bio__body"><h2 class="h2">{E(s['name'])}</h2><p class="label">{E(s['position'])}</p><div class="prose bio__text" data-collapse>{BIO_HTML}</div><button type="button" class="readmore" data-toggle>Read More</button>{socials(s['socials'])}</div></div>
 <div class="wrap bio__contact"><h3 class="h3">{E(s['contact_title'])}</h3><ul class="contact-rows">{rows}</ul></div></section>'''
 
 def contact_link(label, val):
@@ -284,11 +286,11 @@ def contact_link(label, val):
 
 def r_contact_form(s, p):
     return f'''<section class="sec contactf" id="main-content"><div class="wrap contactf__grid"><div><h2 class="h2">{E(s['title'])}</h2>
-<p>VALERIE ZATT | CA DRE# 01444780<br><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>7863 Girard Avenue #210<br>La Jolla, CA 92037</p></div>
+<p>VALERIE ZATT | CA DRE# 01444780<br><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <form class="form" onsubmit="return false" aria-label="Contact form (placeholder)">
 <label>Name<input type="text" disabled></label><label>Phone<input type="tel" disabled></label><label>Email<input type="email" disabled></label><label>Your Message<textarea rows="4" disabled></textarea></label>
 <label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>Opt In/Disclaimer Consent: I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</span></label>
-<button type="button" class="pill pill--dark" disabled>Send Message</button><p class="placeholder-note">Contact form placeholder. Not connected to any endpoint yet. Call or email Valerie directly.</p></form></div></section>'''
+<button type="button" class="pill pill--dark" disabled>Send Message</button></form></div></section>'''
 
 def r_image_text(s, p):
     paras = ''.join(f'<p>{E(x)}</p>' for x in s['paras'])
@@ -304,7 +306,7 @@ def r_text_grid(s, p):
 def r_simple_cta(s, p):
     bg = s.get('css', {}).get('bgcolor', '#000')
     b = ''.join(btn(x['text'], x['href'], 'white', False) for x in s['buttons'])
-    return f'<section class="sec simplecta" style="background-color:{bg}"><div class="wrap simplecta__in"><p class="h2">{E(s["text"])}</p>{b}</div></section>'
+    return f'<section class="sec simplecta" style="background-color:{bg}"><div class="wrap simplecta__in"><h2 class="h2">{E(s["text"])}</h2>{b}</div></section>'
 
 def r_timeline(s, p):
     bg = s.get('css', {}).get('bgcolor', '#fff')
