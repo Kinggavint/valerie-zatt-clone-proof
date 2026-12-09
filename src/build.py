@@ -548,7 +548,7 @@ built = []
 for p in C['pages']:
     path = p['path']
     if path == '/1324-cottage-lane':
-        body = '<section class="sec sec--empty" id="main-content"></section>'
+        body = ''
     elif path == '/home-search/listings':
         body = f'''<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Home Search</h1></div></section>
 <section class="sec idx" id="main-content"><div class="wrap"><div class="idx__box"><p class="pretitle">Coming soon</p><h2 class="h2">Property search is coming soon</h2><p>Live listings from the San Diego MLS will be connected here. In the meantime, Valerie can send you homes that match what you are looking for.</p>{btn("Let's Connect", '/contact')}</div></div></section>'''

@@ -896,3 +896,15 @@ body .site-footer__legal{padding-top:62px}
 /* v3 keep inactive slides/cards in the rendered text (headings stay in the DOM); inert + transparent */
 .bslide,.hcard{visibility:visible;pointer-events:none}
 .bslide.is-active,.hcard.is-on{pointer-events:auto}
+/* v3 home testimonials: live shows only the active quote; neighbors are not visible */
+.tslide:not(.is-active){opacity:0}
+.tslide{transition:opacity .4s}
+/* v3 /1324-cottage-lane: live is footer only, with the 41px "Your Privacy Choices" bar */
+body.page-1324-cottage-lane .site-header{display:none}
+body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";display:block;height:41px;line-height:41px;text-align:center;font-size:12px;text-decoration:underline}
+@media (min-width:768px){body.page-1324-cottage-lane .site-footer{padding-bottom:41px}}
+@media (min-width:768px){body[class*="page-properties-"] .pdetails{padding-bottom:175px}}
+@media (max-width:767px){
+ body[class*="page-properties-"] .pgal{min-height:668px}
+ body[class*="page-properties-"] .pdetails{padding-bottom:160px}
+}
