@@ -910,3 +910,8 @@ body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";d
 /* v3 /testimonials: white page, no beige cards, READ MORE like live */
 .tl-item{background:transparent}
 .tl-item__more{text-transform:uppercase;font-size:12px;letter-spacing:.1em;margin-left:4px}
+/* v3 blog posts at phone width: live text column is 358 wide (16px page margin) */
+@media (max-width:767px){body .sec--rich:has(.prose--post) .wrap{padding-left:16px;padding-right:16px}}
+.prose--post ul,.prose--post ol{line-height:22.08px}
+/* v3 blog posts: our font runs narrower than live's CompassSans; widen the tracking so lines wrap like live */
+.prose--post p,.prose--post li{letter-spacing:.4px;word-spacing:2px}
