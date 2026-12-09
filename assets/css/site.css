@@ -1,4 +1,4 @@
-/* Valerie Zatt proof site. Neural Rank Labs. Plain CSS. */
+/* Valerie Zatt proof site. Plain CSS. */
 @font-face{font-family:'Tenor Sans';font-weight:400;font-display:swap;src:url(../fonts/tenor-sans-400.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-weight:300 700;font-display:swap;src:url(../fonts/jost-300.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-weight:600;font-display:swap;src:url(../fonts/jost-600.woff2) format('woff2')}
@@ -1052,3 +1052,6 @@ body .site-footer__legal p.site-footer__sdmls{padding-top:14px}
 /* finish c094f65: terms page long URLs must wrap on phones */
 .terms-and-conditions,.terms-and-conditions *{overflow-wrap:anywhere;word-break:break-word}
 .terms-and-conditions img,.terms-and-conditions table{max-width:100%}
+
+/* terms page: side padding 16px on phones like live (358 wide at x=16 at 390) */
+@media (max-width:767px){.terms>.wrap{padding-left:16px;padding-right:16px}}
