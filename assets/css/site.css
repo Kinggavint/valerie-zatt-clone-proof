@@ -1048,3 +1048,7 @@ body .site-footer__marks{margin-top:16px}
 body .site-footer__legal p.site-footer__sdmls{padding-top:14px}
 @media (max-width:767px){body .site-footer__legal p.site-footer__sdmls{padding-top:32px}}
 @media (max-width:359px){.tpager{flex-wrap:nowrap;gap:0}.tpager button{margin:0 4px}}
+
+/* finish c094f65: terms page long URLs must wrap on phones */
+.terms-and-conditions,.terms-and-conditions *{overflow-wrap:anywhere;word-break:break-word}
+.terms-and-conditions img,.terms-and-conditions table{max-width:100%}
