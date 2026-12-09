@@ -436,7 +436,7 @@ DETAILS = json.load(open(os.path.join(ROOT, 'src', 'property-details.json')))
 HOODS = {}
 for _pp in C['pages']:
     for _ss in _pp['sections']:
-        if _ss['type'] == 'hood_list':
+        if _ss['type'] in ('hood_list', 'hood_slider'):
             for _i in _ss['items']: HOODS[_i['name']] = _i
 ACC_ICON = {'icon--sqft': '<path d="M5 5h10v10H5zM5 9h4M11 5v4" fill="none" stroke="#fff" stroke-width="1.300"/>',
             'icon--exterior': '<path d="M4 10 10 4l6 6v6H4z" fill="none" stroke="#fff" stroke-width="1.300"/>',
@@ -468,7 +468,8 @@ def detail_body(card, d, slug):
             rows += f'<div class="pacc{" is-open" if n == 0 and g in ("Overview", "Features & Amenities") and n == 0 else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if n == 0 else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
         acc_html += f'<div class="pdetails__sec" id="{re.sub(r"[^a-z]+","-",g.lower())}"><h2 class="h2 h2--sm">{E(g)}</h2>{rows}</div>'
     agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
-    tabs = f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
+    tabbar = f'<nav class="ptabs" aria-label="Property sections"><div class="wrap ptabs__in"><ul><li><a href="#description">Description</a></li><li><a href="#overview">Overview</a></li><li><a href="#features-amenities">Features &amp; Amenities</a></li></ul><a class="btn btn--dark btn--sm" href="{u('/contact')}"><span>Let\'s Connect</span></a></div></nav>'
+    tabs = tabbar + f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
     gmap = f'https://www.google.com/maps?daddr={d["lat"]},{d["lng"]}' if d.get('lat') else ''
     mp = f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box"><p>{E(short)}</p>{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
     hood = ''
