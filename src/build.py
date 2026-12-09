@@ -316,12 +316,31 @@ def r_hood_list(s, p):
     cards = ''.join(f'<a class="ncard" href="{u(i["href"])}">{img(i["img"], i["alt"])}<h4>{E(i["name"])}</h4><p>{E(i["coords"])}</p><span class="bcard__more">Read more</span></a>' for i in s['items'])
     return f'<section class="sec hoodlist" id="main-content"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div><div class="hoodlist__grid">{cards}</div></div></section>'
 
+PROPS = json.load(open(os.path.join(ROOT, 'src', 'properties.json')))
+ICON_BED = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12V4h1.5v3.5H13V12h-1.3v-1.7H3.3V12zM4.5 5h3v2h-3z" fill="currentColor"/></svg>'
+ICON_BATH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12v1.5c0 1.7-1 3-2.6 3.4L12 14H4l.6-1.1C3 12.500 2 11.200 2 9.500zM4 8V4.500A1.500 1.500 0 0 1 5.500 3c.8 0 1.500.5 1.500 1.300" fill="none" stroke="currentColor" stroke-width="1.200"/></svg>'
+ICON_SQFT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM3 6h3M10 3v3" fill="none" stroke="currentColor" stroke-width="1.200"/></svg>'
+def prop_card(c, n):
+    facts = ''.join(f'<span class="ptag">{ [ICON_BED, ICON_BATH, ICON_SQFT][min(i,2)] if len(c["facts"])==3 else (ICON_BED if "Bed" in f else ICON_BATH if "Bath" in f else ICON_SQFT)}{E(f)}</span>' for i, f in enumerate(c['facts']))
+    link = u('/properties/' + c['href'].split('/properties/')[1])
+    return f'''<a class="pitem" href="{link}" data-price="{c.get('priceNum',0)}" data-sqft="{c.get('sqft',0)}" data-addr="{E(c['addr'].lower())}" hidden>
+  <div class="pitem__img"><span class="ptag ptag--status">{E(c['tag'])}</span>{img(c['img'], c['alt'])}</div>
+  <div class="pitem__info"><div class="pitem__top"><p class="pitem__addr">{E(c['addr'])}</p><h4 class="pitem__price">{E(c['price'])}</h4><div class="pitem__facts">{facts}</div></div>
+  <div class="pitem__bottom"><p class="pitem__label">Property description</p><p class="pitem__desc">{E(c['desc'])}</p><span class="btn btn--dark btn--sm"><span>Property Details</span></span></div></div></a>'''
 def r_properties_list(s, p):
-    if not s['items']:
-        body = '<p class="center muted">No featured listings at this time.</p>'
-    else:
-        body = '<div class="props">' + ''.join(f'<article class="prop"><span class="tag">{E(i["status"])}</span><p class="prop__addr">{E(i["address"])}</p><h4 class="prop__price">{E(i["price"])}</h4><ul class="prop__facts">{"".join("<li>"+E(f)+"</li>" for f in i["facts"])}</ul></article>' for i in s['items']) + '</div>'
-    return f'<section class="sec propsec"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div>{body}</div></section>'
+    featured = 'Featured' in s['title']
+    cards = '' if featured else ''.join(prop_card(c, n) for n, c in enumerate(PROPS['cards']))
+    filt = f'''<div class="pfilters">
+  <div class="pfilters__row"><label class="pf-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.500" fill="none" stroke="currentColor" stroke-width="1.300"/><path d="m10.500 10.500 3 3" stroke="currentColor" stroke-width="1.300"/></svg><input type="text" placeholder="Search by address" data-f="search"></label>
+  <button type="button" class="pf-select">Select neighborhood<i></i></button><button type="button" class="pf-select">Rental availability<i></i></button></div>
+  <div class="pfilters__row pfilters__row--sliders">
+   <div class="pf-range" data-range="price" data-min="500000" data-max="50000000"><span class="pf-range__label">Sales Price</span><span class="pf-range__v" data-lo>&lt;$500 K</span><span class="pf-range__track"><input type="range" min="0" max="100" value="0" aria-label="Minimum price"><input type="range" min="0" max="100" value="100" aria-label="Maximum price"></span><span class="pf-range__v" data-hi>$50 M+</span></div>
+   <span class="pf-div"></span>
+   <div class="pf-range" data-range="sqft" data-min="500" data-max="10000"><span class="pf-range__label">Sq. Ft.</span><span class="pf-range__v" data-lo>&lt;500</span><span class="pf-range__track"><input type="range" min="0" max="100" value="0" aria-label="Minimum square feet"><input type="range" min="0" max="100" value="100" aria-label="Maximum square feet"></span><span class="pf-range__v" data-hi>10 K+</span></div>
+   <button type="button" class="pf-clear" data-f="clear">Clear <i>&times;</i></button></div></div>'''
+    pager = '' if featured else '<nav class="pgn" aria-label="Pagination"></nav>'
+    empty = '<p class="center muted pempty" hidden>No properties match your search.</p>' if not featured else ''
+    return f'''<section class="sec propsec" data-props="{'featured' if featured else 'past'}"><div class="wrap pwrap"><div class="sec-head center"><p class="pretitle pretitle--rule">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div>{filt}<div class="pcollection">{cards}</div>{empty}{pager}</div></section>'''
 
 def r_testimonials_list(s, p):
     items = []
