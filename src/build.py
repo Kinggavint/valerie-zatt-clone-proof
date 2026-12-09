@@ -558,7 +558,18 @@ for c in PROPS['cards']:
 write('/privacy-policy', page_html('Privacy Policy | Valerie Zatt', 'Privacy policy for the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Privacy Policy</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide">{PRIVACY_HTML}</div></section>', '/privacy-policy')); built.append('/privacy-policy')
 PT = {'/properties/' + c['href'].split('/properties/')[1]: (DTITLES.get(c['href'].split('/properties/')[1]) or c['addr']) for c in PROPS['cards']}
 links = ''.join(f'<li><a href="{u(x)}">{E(PAGES[x]["title"] if x in PAGES else PT.get(x, x))}</a></li>' for x in sorted(built))
-write('/sitemap', page_html('Sitemap | Valerie Zatt', 'All pages on the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Sitemap</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide"><ul class="sitemap">{links}</ul></div></section>', '/sitemap')); built.append('/sitemap')
+def _sm():
+    import re as _re
+    out = ''
+    for g in json.load(open(os.path.join(ROOT, 'src', 'sitemap-live.json'))):
+        li = ''
+        for name, href in g['items']:
+            hp = _re.sub(r'/$', '', href) or '/'
+            li += f'<li><a href="{u(hp)}">{E(name)}</a></li>'
+        out += f'<h2 class="sitemap__h">{E(g["h"])}</h2><ul class="sitemap">{li}</ul>'
+    return out
+SITEMAP_HTML = _sm()
+write('/sitemap', page_html('Sitemap | Valerie Zatt', 'All pages on the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Sitemap</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide">{SITEMAP_HTML}</div></section>', '/sitemap')); built.append('/sitemap')
 # 404
 write('/404-tmp', page_html('Page not found | Valerie Zatt', '', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Page Not Found</h1></div></section><section class="sec" id="main-content"><div class="wrap prose center"><p>The page you are looking for is not here.</p>{btn("Back Home", "/")}</div></section>', '/404'))
 shutil.move(os.path.join(ROOT, '404-tmp', 'index.html'), os.path.join(ROOT, '404.html')); os.rmdir(os.path.join(ROOT, '404-tmp'))

@@ -782,3 +782,11 @@ body.page-about .sec.bio{padding:136px 0}
 .tpager button.is-on{background:none;color:#000;text-decoration:underline;text-underline-offset:6px}
 .tpager button:disabled{opacity:.35;cursor:default}
 @media (max-width:767px){.tlist{padding:100px 0}.tlist .wrap{padding:0 16px}.tlist__grid{grid-template-columns:1fr;gap:32px}.tl-item{min-height:0}}
+.sitemap__h{font-size:42px;line-height:47.88px;margin:0 0 26.656px}
+.sitemap{margin:0 0 26.656px;padding-left:26.656px}.sitemap li{margin-bottom:13.328px;font-size:16px;line-height:22.08px}.sitemap a{text-decoration:underline}
+.sitemap{columns:auto!important;display:block!important;column-count:1!important}
+.sec:has(.sitemap__h){padding:136px 0}
+.sec:has(.sitemap__h) .wrap{max-width:1440px;padding:0 62px}
+.sec:has(.sitemap__h) .prose{max-width:none}
+.sitemap__h{margin-top:0}
+@media (max-width:767px){.sec:has(.sitemap__h){padding:100px 0}.sec:has(.sitemap__h) .wrap{padding:0 16px}.sitemap__h{font-size:32px;line-height:40px}}
