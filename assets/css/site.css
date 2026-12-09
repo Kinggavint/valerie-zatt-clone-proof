@@ -883,3 +883,13 @@ body.page-compass-concierge main>section:nth-of-type(11){padding-top:19px;paddin
 body.page-contact .sec.tiles{min-height:651px;display:flex;align-items:stretch}
 body.page-contact .sec.tiles .tiles__grid{width:100%}
 @media (max-width:767px){body.page-contact .sec.tiles{min-height:1429px}body.page-contact .sec.contactf{padding-top:24px;padding-bottom:24px}}
+/* v3 footer heights like live (non-property pages) */
+body:not([class^="page-properties"]) .site-footer{padding-bottom:44px}
+body .site-footer__logo img{width:250px}
+body .site-footer__legal{padding-top:62px}
+@media (max-width:767px){
+ body:not([class^="page-properties"]) .site-footer{padding-bottom:80px}
+ body .site-footer__logo img{width:auto;height:24px}
+ body .site-footer__legal{padding-top:47px}
+}
+@media (min-width:768px){body .site-footer__legal{margin-top:49px}}
