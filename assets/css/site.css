@@ -862,3 +862,24 @@ body.page-compass-concierge main>section:nth-of-type(11){padding-top:19px;paddin
  body.page-compass-concierge main>section:nth-of-type(3) .split__media img{height:220px}
  body.page-compass-concierge main>section:nth-of-type(n+2):nth-of-type(-n+3) .split__body{padding:32px var(--pad)}
 }
+/* v3 /neighborhoods list like live: 3 cols, 6 per page, pagination */
+.hoodlist{padding:136px 0}
+.hoodlist .sec-head{margin-bottom:48px}
+.hoodlist__grid{gap:56px 16px}
+.hoodlist .ncard{padding-bottom:14px}
+.hoodlist .ncard[hidden]{display:none}
+.hoodlist .ncard img{aspect-ratio:auto;height:348px;margin-bottom:16px}
+.hoodlist .ncard h4{font-size:32px;line-height:35.84px;margin-bottom:8px}
+.hoodlist .ncard p{font-size:14px;line-height:20px;margin:0 0 52px}
+.lp-pagination{margin-top:56px}
+.lp-pagination ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center}
+.lp-pagination li{margin:0 10px}
+.lp-pagination a{display:flex;width:40px;height:40px;align-items:center;justify-content:center;color:#000;text-decoration:none;font-size:16px}
+.lp-pagination a.is-on{background:#000;color:#fff}
+.lp-pagination .is-off a{opacity:.35;pointer-events:none}
+@media (max-width:991px){.hoodlist{padding:80px 0}.hoodlist .ncard img{height:auto;aspect-ratio:428/348}}
+@media (max-width:767px){.hoodlist{padding:100px 0}.hoodlist .sec-head{margin-bottom:32px}.hoodlist__grid{gap:24px}.hoodlist .ncard p{margin-bottom:32px}.lp-pagination{margin-top:32px}}
+/* v3 /contact Browse Homes band like live */
+body.page-contact .sec.tiles{min-height:651px;display:flex;align-items:stretch}
+body.page-contact .sec.tiles .tiles__grid{width:100%}
+@media (max-width:767px){body.page-contact .sec.tiles{min-height:1429px}body.page-contact .sec.contactf{padding-top:24px;padding-bottom:24px}}

@@ -6125,6 +6125,41 @@
        "href": "/neighborhoods/del-mar",
        "img": "/assets/img/ceb9c0c8-3ccc.webp",
        "alt": "Del Mar coastline at sunset, with a sandy beach and homes along the shore."
+      },
+      {
+       "name": "Point Loma",
+       "coords": "32.7000° N, 117.2467° W",
+       "href": "/neighborhoods/point-loma",
+       "img": "/assets/img/31a819e9-94b2.webp",
+       "alt": "Coastal Point Loma neighborhood with homes and palm trees overlooking the ocean."
+      },
+      {
+       "name": "Mission Beach",
+       "coords": "32.7707° N, 117.2514° W",
+       "href": "/neighborhoods/mission-beach",
+       "img": "/assets/img/df553de5-352a.webp",
+       "alt": "Aerial view of Mission Beach between the Pacific Ocean and Mission Bay."
+      },
+      {
+       "name": "Pacific Beach",
+       "coords": "32.8025° N, 117.2356° W",
+       "href": "/neighborhoods/pacific-beach",
+       "img": "/assets/img/9302b29b-db6e.webp",
+       "alt": "Waves wash over a rocky, sandy beach beneath a palm-lined headland."
+      },
+      {
+       "name": "La Jolla",
+       "coords": "32.8328° N, 117.2713° W",
+       "href": "/neighborhoods/la-jolla",
+       "img": "/assets/img/3b7148e4-e0de.webp",
+       "alt": "La Jolla shoreline with rocky cliffs, ocean waves, and a sandy beach."
+      },
+      {
+       "name": "San Diego",
+       "coords": "32.7157° N, 117.1611° W",
+       "href": "/neighborhoods/san-diego",
+       "img": "/assets/img/982b3aaf-2658.webp",
+       "alt": "Downtown San Diego skyline of modern towers beneath a bright blue sky."
       }
      ],
      "css": {

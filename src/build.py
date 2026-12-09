@@ -361,7 +361,7 @@ def r_blog_list(s, p):
 
 def r_hood_list(s, p):
     cards = ''.join(f'<a class="ncard" href="{u(i["href"])}">{img(i["img"], i["alt"])}<h4>{E(i["name"])}</h4><p>{E(i["coords"])}</p><span class="bcard__more">Read more</span></a>' for i in s['items'])
-    return f'<section class="sec hoodlist" id="main-content"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div><div class="hoodlist__grid">{cards}</div></div></section>'
+    return f'<section class="sec hoodlist" id="main-content"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div><div class="hoodlist__grid" data-paged="6">{cards}</div><nav class="lp-pagination" aria-label="Pagination" data-pagination hidden><ul><li class="pg-prev"><a role="button" href="#" aria-label="Previous page">&laquo;</a></li><li><a role="button" href="#" data-pg="1" aria-current="page">1</a></li><li><a role="button" href="#" data-pg="2">2</a></li><li class="pg-next"><a role="button" href="#" aria-label="Next page">&raquo;</a></li></ul></nav></div></section>'
 
 PROPS = json.load(open(os.path.join(ROOT, 'src', 'properties.json')))
 ICON_BED = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12V4h1.5v3.5H13V12h-1.3v-1.7H3.3V12zM4.5 5h3v2h-3z" fill="currentColor"/></svg>'

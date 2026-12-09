@@ -151,3 +151,16 @@ document.querySelectorAll('[data-bslider]').forEach(function(s){
   }
   draw();
 })();
+(function(){
+  var g=document.querySelector('[data-paged]');if(!g)return;
+  var nav=document.querySelector('[data-pagination]'),cards=[].slice.call(g.children),per=+g.dataset.paged,pages=Math.ceil(cards.length/per),cur=1;
+  if(pages<2)return;nav.hidden=false;
+  var links=nav.querySelectorAll('[data-pg]');
+  function show(n){cur=Math.max(1,Math.min(pages,n));
+    cards.forEach(function(c,i){c.hidden=Math.floor(i/per)+1!==cur;});
+    links.forEach(function(a){a.classList.toggle('is-on',+a.dataset.pg===cur);if(+a.dataset.pg===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    nav.querySelector('.pg-prev').classList.toggle('is-off',cur===1);nav.querySelector('.pg-next').classList.toggle('is-off',cur===pages);}
+  nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+    if(a.dataset.pg)show(+a.dataset.pg);else if(a.parentNode.className==='pg-prev')show(cur-1);else show(cur+1);});
+  show(1);
+})();
