@@ -1,0 +1,1910 @@
+{
+"cardiff": {
+"title": "Around Cardiff, CA",
+"desc": "There's plenty to do around Cardiff, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"57",
+"Somewhat Walkable",
+"Walking Score"
+],
+[
+"29",
+"Somewhat Bikeable",
+"Bike Score"
+]
+],
+"rows": [
+[
+"Sub Station",
+"",
+"Dining",
+"0.05",
+"0 reviews",
+"0/5"
+],
+[
+"BrewFest Encinitas",
+"3333 Manchester Ave",
+"Dining",
+"0.14",
+"2 reviews",
+"3/5"
+],
+[
+"Union Station Restaurants",
+"Hwy 101",
+"Dining",
+"0.74",
+"4 reviews",
+"4.5/5"
+],
+[
+"NY Giant Pizza",
+"348 Bach St",
+"Dining",
+"0.89",
+"0 reviews",
+"0/5"
+],
+[
+"Sundance Image Technology",
+"2149 Newcastle Ave",
+"Shopping",
+"0.39",
+"0 reviews",
+"0/5"
+],
+[
+"LiveLikeTim",
+"2382 Carol View Dr",
+"Active",
+"0.09",
+"0 reviews",
+"0/5"
+],
+[
+"Tour de Cure",
+"",
+"Active",
+"0.3",
+"2 reviews",
+"4.5/5"
+],
+[
+"Yoga On Liquid International",
+"",
+"Active",
+"0.3",
+"0 reviews",
+"0/5"
+],
+[
+"FIT4MOM Carlsbad Encinitas",
+"2149 Orinda Dr",
+"Active",
+"0.39",
+"1 review",
+"5/5"
+],
+[
+"North County Yoga",
+"2121 Newcastle",
+"Active",
+"0.41",
+"2 reviews",
+"5/5"
+],
+[
+"Zen Surfboards",
+"2463 Newport Ave",
+"Active",
+"0.45",
+"0 reviews",
+"0/5"
+],
+[
+"Coaching, Yoga, & Events with Jenn Perell",
+"",
+"Active",
+"0.49",
+"6 reviews",
+"5/5"
+],
+[
+"Hossegor Ranch",
+"1481 Kings Cross Dr",
+"Active",
+"0.72",
+"0 reviews",
+"0/5"
+],
+[
+"San Diego Surfboard Rental",
+"969 Woodlake Dr",
+"Active",
+"0.75",
+"30 reviews",
+"5/5"
+],
+[
+"Kawaii Crafty Kidz",
+"425 Santa Fe",
+"Active",
+"0.81",
+"0 reviews",
+"0/5"
+],
+[
+"Dukes Cardiff Ofc Cocktail Lounge",
+"110 Aberdeen Dr",
+"Nightlife",
+"0.45",
+"0 reviews",
+"0/5"
+],
+[
+"The Confessional by The Lost Abbey",
+"2007 San Elijo Ave",
+"Nightlife",
+"0.51",
+"144 reviews",
+"4.4/5"
+],
+[
+"Hair Candy By Amanda",
+"",
+"Beauty",
+"0.29",
+"0 reviews",
+"0/5"
+],
+[
+"Spa Cucina Mobile Body Therapies",
+"",
+"Beauty",
+"0.3",
+"6 reviews",
+"4.3/5"
+],
+[
+"Shores Faye Hair Design",
+"100 Chesterfield Dr",
+"Beauty",
+"0.45",
+"1 review",
+"5/5"
+],
+[
+"The Ahh Spa and Salon",
+"230 Birmingham Dr",
+"Beauty",
+"0.48",
+"2 reviews",
+"3/5"
+],
+[
+"Franck H Hair Salon",
+"2019 San Elijo Ave",
+"Beauty",
+"0.5",
+"32 reviews",
+"4.5/5"
+],
+[
+"RewindMD",
+"1953 San Elijo Ave",
+"Beauty",
+"0.57",
+"10 reviews",
+"5/5"
+],
+[
+"Samantha Nail Specialist",
+"731 S Coast Hwy 101",
+"Beauty",
+"0.92",
+"1 review",
+"5/5"
+]
+]
+},
+"del-mar": {
+"title": "Around Del Mar, CA",
+"desc": "There's plenty to do around Del Mar, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"5",
+"Car-Dependent",
+"Walking Score"
+],
+[
+"10",
+"Minimal Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"TossItUp",
+"",
+"Dining",
+"0.69",
+"0 reviews",
+"0/5"
+],
+[
+"Corona Beach House",
+"2260 Jimmy Durante Blvd",
+"Dining · $$",
+"0.86",
+"4 reviews",
+"4/5"
+],
+[
+"Nurse Coach Alessio",
+"",
+"Active",
+"0.69",
+"0 reviews",
+"0/5"
+],
+[
+"San Diego County Fair 5K",
+"2260 Jimmy Durante Blvd",
+"Active",
+"0.82",
+"9 reviews",
+"3.8/5"
+],
+[
+"The River Trail",
+"San Dieguito Lagoon",
+"Active",
+"0.86",
+"10 reviews",
+"4.2/5"
+],
+[
+"MAC Body Conditioning",
+"2002 Jimmy Durante Blvd",
+"Active",
+"0.95",
+"4 reviews",
+"5/5"
+],
+[
+"Kaaboo",
+"2260 Jimmy Durante Blvd",
+"Nightlife",
+"0.96",
+"194 reviews",
+"2.2/5"
+],
+[
+"April & Lloyd Trimble",
+"2120 Jimmy Durante Blvd",
+"Beauty",
+"0.93",
+"2 reviews",
+"5/5"
+],
+[
+"T-ology Beauty",
+"2002 Jimmy Durante Blvd",
+"Beauty",
+"0.94",
+"112 reviews",
+"4.8/5"
+],
+[
+"Tiffany Lauryn",
+"2002 Jimmy Durnate Blvd",
+"Beauty",
+"0.94",
+"0 reviews",
+"0/5"
+],
+[
+"Bare Aesthetics",
+"2002 Jimmy Durante Blvd",
+"Beauty",
+"0.95",
+"6 reviews",
+"5/5"
+],
+[
+"Del Mar Hairstylist",
+"2002 Jimmy Durante Blvd",
+"Beauty",
+"0.95",
+"6 reviews",
+"5/5"
+],
+[
+"Shelby Smith Hair",
+"1555 Camino Del Mar",
+"Beauty",
+"1",
+"0 reviews",
+"0/5"
+],
+[
+"Hair by Takako",
+"1555 Camino Del Mar",
+"Beauty",
+"1",
+"0 reviews",
+"0/5"
+]
+]
+},
+"downtown": {
+"title": "Around Downtown, CA",
+"desc": "There's plenty to do around Downtown, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"91",
+"Walker's Paradise",
+"Walking Score"
+],
+[
+"55",
+"Bikeable",
+"Bike Score"
+],
+[
+"66",
+"Good Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"El Carrito",
+"2510 C St",
+"Dining · $",
+"0.3",
+"5 reviews",
+"2.8/5"
+],
+[
+"Cocina",
+"2545 A St",
+"Dining",
+"0.42",
+"0 reviews",
+"0/5"
+],
+[
+"Standard Meat",
+"101 19th St",
+"Dining",
+"0.54",
+"0 reviews",
+"0/5"
+],
+[
+"Sepulveda Meats & Provisions",
+"1220 28th St",
+"Dining · $$$",
+"0.64",
+"214 reviews",
+"4.9/5"
+],
+[
+"Schnitz's Kitchen",
+"330 13th St",
+"Dining",
+"0.67",
+"0 reviews",
+"0/5"
+],
+[
+"Tinasbistro",
+"",
+"Dining",
+"0.68",
+"0 reviews",
+"0/5"
+],
+[
+"Union Tribune",
+"1401 Broadway",
+"Shopping",
+"0.42",
+"22 reviews",
+"1.1/5"
+],
+[
+"Bliss Yogi",
+"",
+"Active",
+"0.68",
+"1 review",
+"5/5"
+],
+[
+"Mission Thin Possible",
+"1041 Market St",
+"Active",
+"0.69",
+"2 reviews",
+"5/5"
+],
+[
+"Untied Karate Federation Ctr For Fitness & Health",
+"930 10th Ave",
+"Active",
+"0.71",
+"0 reviews",
+"0/5"
+],
+[
+"Children's Ethnobotany Garden",
+"Park Blvd",
+"Active",
+"0.75",
+"1 review",
+"4/5"
+],
+[
+"San Diego pool solar",
+"",
+"Active",
+"0.78",
+"1 review",
+"3/5"
+],
+[
+"Almost Famous Entertainment",
+"",
+"Nightlife",
+"0.68",
+"23 reviews",
+"4.7/5"
+],
+[
+"Tony Lasley",
+"",
+"Nightlife",
+"0.78",
+"0 reviews",
+"0/5"
+],
+[
+"Partyyy",
+"",
+"Nightlife",
+"0.78",
+"0 reviews",
+"0/5"
+],
+[
+"Parlor B",
+"534 25th St",
+"Beauty",
+"0.28",
+"31 reviews",
+"5/5"
+],
+[
+"Unwiggable Nails",
+"1433 Market St",
+"Beauty",
+"0.47",
+"5 reviews",
+"1.8/5"
+],
+[
+"Kingdomz Barber",
+"1501 Imperial Ave",
+"Beauty",
+"0.66",
+"1 review",
+"5/5"
+],
+[
+"Skincare By Evy",
+"425 10th Ave",
+"Beauty",
+"0.74",
+"3 reviews",
+"5/5"
+],
+[
+"Elixr Wax, Lash & Beauty Bar",
+"658 9th Ave",
+"Beauty",
+"0.76",
+"213 reviews",
+"4.8/5"
+],
+[
+"Unlimited Beauty Studio",
+"",
+"Beauty",
+"0.77",
+"53 reviews",
+"4.9/5"
+],
+[
+"Hair by Kath",
+"1281 9th Ave",
+"Beauty",
+"0.77",
+"0 reviews",
+"0/5"
+],
+[
+"Pool Side",
+"",
+"Beauty",
+"0.78",
+"0 reviews",
+"0/5"
+],
+[
+"The Mix Hair Lounge",
+"677 7th Ave Store Front",
+"Beauty",
+"0.78",
+"0 reviews",
+"0/5"
+]
+]
+},
+"encinitas": {
+"title": "Around Encinitas, CA",
+"desc": "There's plenty to do around Encinitas, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"85",
+"Very Walkable",
+"Walking Score"
+],
+[
+"45",
+"Somewhat Bikeable",
+"Bike Score"
+]
+],
+"rows": [
+[
+"Quickie Food Store",
+"233 N El Camino Real",
+"Dining · $$",
+"0.24",
+"6 reviews",
+"2.3/5"
+],
+[
+"My Favorite Bakery",
+"127 N El Camino Real",
+"Dining · $",
+"0.27",
+"1 review",
+"3/5"
+],
+[
+"Pink Clothing Salon",
+"282 N El Camino Real",
+"Shopping",
+"0.28",
+"0 reviews",
+"0/5"
+],
+[
+"Hawk And The Sage",
+"",
+"Active",
+"0.13",
+"0 reviews",
+"0/5"
+],
+[
+"Carlsbad Strength",
+"",
+"Active",
+"0.13",
+"0 reviews",
+"0/5"
+],
+[
+"Aubrey Hackman - Gather Encinitas",
+"",
+"Active",
+"0.13",
+"1 review",
+"1/5"
+],
+[
+"Jeff Gregson",
+"",
+"Active",
+"0.13",
+"3 reviews",
+"5/5"
+],
+[
+"Dynamic Striker",
+"",
+"Active",
+"0.13",
+"0 reviews",
+"0/5"
+],
+[
+"Choy Li Fut-Tai Chi International Federation",
+"191 N El Camino Real",
+"Active",
+"0.16",
+"0 reviews",
+"0/5"
+],
+[
+"Gentle Arts",
+"229 N El Camino Real",
+"Active",
+"0.19",
+"2 reviews",
+"5/5"
+],
+[
+"Encinitas Half Marathon",
+"1106 2nd St",
+"Active",
+"0.21",
+"20 reviews",
+"4.7/5"
+],
+[
+"The Dance Shoppe",
+"303 E Imperial Hwy",
+"Active",
+"0.24",
+"0 reviews",
+"0/5"
+],
+[
+"Encinitas Karate",
+"1323 Encinitas Blvd",
+"Active",
+"0.29",
+"55 reviews",
+"4.8/5"
+],
+[
+"StyLust Hair Studio",
+"166 N El Camino Real",
+"Beauty",
+"0.07",
+"58 reviews",
+"4.7/5"
+],
+[
+"Hair By Tina Van Kirk",
+"142 A N El Camino Real",
+"Beauty",
+"0.08",
+"4 reviews",
+"5/5"
+],
+[
+"Hair_by Venecia",
+"142 N El Camino Real",
+"Beauty",
+"0.1",
+"1 review",
+"5/5"
+],
+[
+"The Look with Tori",
+"142 N El Camino Real",
+"Beauty",
+"0.1",
+"4 reviews",
+"5/5"
+],
+[
+"Heathers Hairhouse",
+"",
+"Beauty",
+"0.13",
+"2 reviews",
+"5/5"
+],
+[
+"Gudi's Aromatherapy",
+"",
+"Beauty",
+"0.13",
+"11 reviews",
+"5/5"
+],
+[
+"Jeri Agonia- Hair Professional",
+"142 N El Camino Real",
+"Beauty",
+"0.18",
+"2 reviews",
+"5/5"
+],
+[
+"Rosie's Nails",
+"237 N El Camino Real",
+"Beauty",
+"0.22",
+"3 reviews",
+"2.7/5"
+],
+[
+"BODYWORKS DESIGN",
+"270 N El Camino Real",
+"Beauty",
+"0.22",
+"0 reviews",
+"0/5"
+],
+[
+"Estetica Romantos",
+"1295 Encinitas Blvd",
+"Beauty",
+"0.26",
+"1 review",
+"5/5"
+],
+[
+"Kid's Kuts",
+"282 N El Camino Real",
+"Beauty",
+"0.28",
+"142 reviews",
+"3.2/5"
+]
+]
+},
+"la-jolla": {
+"title": "Around La Jolla, CA",
+"desc": "There's plenty to do around La Jolla, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"66",
+"Somewhat Walkable",
+"Walking Score"
+],
+[
+"73",
+"Very Bikeable",
+"Bike Score"
+],
+[
+"32",
+"Some Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Time To Eat San Diego",
+"",
+"Dining",
+"0.15",
+"0 reviews",
+"0/5"
+],
+[
+"Veggie Wok",
+"",
+"Dining",
+"0.15",
+"0 reviews",
+"0/5"
+],
+[
+"LuluBelle",
+"1237 Prospect St",
+"Shopping",
+"1.26",
+"4 reviews",
+"3.5/5"
+],
+[
+"Davis LeBarron",
+"",
+"Active",
+"0.15",
+"2 reviews",
+"5/5"
+],
+[
+"The Bachata House",
+"",
+"Active",
+"0.15",
+"0 reviews",
+"0/5"
+],
+[
+"La Jolla Tennis Lessons",
+"",
+"Active",
+"0.15",
+"0 reviews",
+"0/5"
+],
+[
+"Snorkling With Marcum F I T T At La Jolla Cove",
+"1255 Coast Blvd Lowr",
+"Active",
+"1.19",
+"0 reviews",
+"0/5"
+],
+[
+"Mindful Mob",
+"",
+"Active",
+"1.26",
+"0 reviews",
+"0/5"
+],
+[
+"Ericka Olson",
+"",
+"Active",
+"1.26",
+"3 reviews",
+"5/5"
+],
+[
+"La Jolla Athletic Club",
+"1202 Prospect St",
+"Active",
+"1.3",
+"4 reviews",
+"3/5"
+],
+[
+"Ellen Browning Scripps Park",
+"1133 Coast Blvd",
+"Active",
+"1.36",
+"67 reviews",
+"4.5/5"
+],
+[
+"Airsoft Armoury",
+"Girard St",
+"Active",
+"1.4",
+"0 reviews",
+"0/5"
+],
+[
+"Prana Yoga Center",
+"1041 Silverado St",
+"Active",
+"1.45",
+"71 reviews",
+"4.6/5"
+],
+[
+"Luxury Ink By Jude",
+"",
+"Beauty",
+"0.15",
+"0 reviews",
+"0/5"
+],
+[
+"The Well Aesthetics",
+"",
+"Beauty",
+"1.26",
+"4 reviews",
+"5/5"
+],
+[
+"Beauty Artistry by Lyndsay",
+"",
+"Beauty",
+"1.26",
+"0 reviews",
+"0/5"
+],
+[
+"As You Are Facial Studio",
+"1237 Prospect St",
+"Beauty",
+"1.26",
+"3 reviews",
+"5/5"
+],
+[
+"Victor Magna Salon",
+"7840 Ivanhoe Ave",
+"Beauty",
+"1.36",
+"0 reviews",
+"0/5"
+],
+[
+"Acacia Salon",
+"1116 Silverado St",
+"Beauty",
+"1.42",
+"0 reviews",
+"0/5"
+],
+[
+"The Sugar Spa",
+"3251 Holiday Ct",
+"Beauty",
+"1.44",
+"0 reviews",
+"0/5"
+],
+[
+"Lorena Huerta",
+"7838 Herschel Av",
+"Beauty",
+"1.44",
+"0 reviews",
+"0/5"
+],
+[
+"Hair by Karen Medley",
+"7838 Herschel Ave",
+"Beauty",
+"1.44",
+"3 reviews",
+"5/5"
+]
+]
+},
+"mission-beach": {
+"title": "Around Mission Beach, CA",
+"desc": "There's plenty to do around Mission Beach, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"74",
+"Very Walkable",
+"Walking Score"
+],
+[
+"67",
+"Bikeable",
+"Bike Score"
+],
+[
+"32",
+"Some Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Coast Market",
+"3206 Mission Blvd",
+"Dining · $$$",
+"0.09",
+"25 reviews",
+"2.2/5"
+],
+[
+"Dippin' Dots",
+"3146 Mission Blvd",
+"Dining · $",
+"0.2",
+"6 reviews",
+"4.8/5"
+],
+[
+"The Bikini Shoppe",
+"728-A Ventura Pl",
+"Shopping",
+"0.13",
+"56 reviews",
+"4.6/5"
+],
+[
+"Mission Bay Bike Path",
+"3220 Bayside Walk",
+"Active",
+"0.12",
+"0 reviews",
+"0/5"
+],
+[
+"Mariner's Point",
+"3173 Mariners Way",
+"Active",
+"0.47",
+"0 reviews",
+"0/5"
+],
+[
+"City of San Diego-Junior Lifeguards Program",
+"1008 Santa Clara Pl",
+"Active",
+"0.71",
+"2 reviews",
+"5/5"
+]
+]
+},
+"mission-hills": {
+"title": "Around Mission Hills, CA",
+"desc": "There's plenty to do around Mission Hills, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"81",
+"Very Walkable",
+"Walking Score"
+],
+[
+"50",
+"Good Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Mission Hills Liquor",
+"1630 W Lewis St",
+"Dining · $$",
+"0.26",
+"48 reviews",
+"4.6/5"
+],
+[
+"Mission Hills Open Space",
+"1500 Washington Pl",
+"Active",
+"0.32",
+"5 reviews",
+"2.8/5"
+],
+[
+"First Wholistic",
+"930 W Washington St",
+"Active",
+"0.6",
+"5 reviews",
+"5/5"
+],
+[
+"Vaatika",
+"1605 W Lewis St",
+"Beauty",
+"0.25",
+"6 reviews",
+"4.2/5"
+],
+[
+"Capello Salon",
+"1540 W Lewis St",
+"Beauty",
+"0.28",
+"2 reviews",
+"5/5"
+],
+[
+"Veda Hair Studio",
+"4024 Ibis St",
+"Beauty",
+"0.5",
+"0 reviews",
+"0/5"
+]
+]
+},
+"pacific-beach": {
+"title": "Around Pacific Beach, CA",
+"desc": "There's plenty to do around Pacific Beach, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"90",
+"Walker's Paradise",
+"Walking Score"
+],
+[
+"56",
+"Bikeable",
+"Bike Score"
+],
+[
+"43",
+"Some Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Chevron",
+"1575 Garnet Ave",
+"Dining",
+"0.31",
+"11 reviews",
+"3.1/5"
+],
+[
+"Alex’s Hot Dog Stand",
+"855 Garnet Ave",
+"Dining",
+"1.07",
+"3 reviews",
+"2/5"
+],
+[
+"Futuristic 90s",
+"1650 Garnet Ave",
+"Shopping",
+"0.22",
+"0 reviews",
+"0/5"
+],
+[
+"Lanethix",
+"4645 Cass St",
+"Shopping",
+"0.88",
+"2 reviews",
+"5/5"
+],
+[
+"Tulux Resortwear",
+"4684 Cass St",
+"Shopping",
+"0.9",
+"0 reviews",
+"0/5"
+],
+[
+"Seacoast Square",
+"4475 Mission Blvd",
+"Shopping",
+"1.1",
+"0 reviews",
+"0/5"
+],
+[
+"East West Yoga and Health Center",
+"1356 Garnet Ave",
+"Active",
+"0.52",
+"1 review",
+"5/5"
+],
+[
+"Body By Dave Fitness",
+"5115 Soledad Rd",
+"Active",
+"0.55",
+"19 reviews",
+"5/5"
+],
+[
+"California Dive Guy",
+"3985 Honeycutt St",
+"Active",
+"0.76",
+"1 review",
+"5/5"
+],
+[
+"Answered Fitness",
+"",
+"Active",
+"0.83",
+"5 reviews",
+"5/5"
+],
+[
+"San Diego Beach Cabanas",
+"",
+"Active",
+"0.83",
+"11 reviews",
+"5/5"
+],
+[
+"Miss Mikas Yoga",
+"",
+"Active",
+"0.83",
+"0 reviews",
+"0/5"
+],
+[
+"Quicksand Escape Games",
+"1001 Garnet Ave",
+"Active",
+"0.89",
+"220 reviews",
+"4.8/5"
+],
+[
+"Pacific Beach Fight Center",
+"4878 Cass St",
+"Active",
+"0.94",
+"13 reviews",
+"4.8/5"
+],
+[
+"Sun Lounge Tanning Centers",
+"1856 Garnet Ave",
+"Beauty",
+"0.14",
+"3 reviews",
+"2.7/5"
+],
+[
+"Mums custom tattoo",
+"1837 Garnet Ave",
+"Beauty",
+"0.21",
+"81 reviews",
+"4.8/5"
+],
+[
+"Angel Nails & Spa",
+"4516 Ingraham Str",
+"Beauty",
+"0.3",
+"197 reviews",
+"4.5/5"
+],
+[
+"Melinda Silva, MD",
+"2204 Garnet Ave",
+"Beauty",
+"0.47",
+"2 reviews",
+"5/5"
+],
+[
+"Desert Sun Tanning Salon",
+"1225 Garnet Ave",
+"Beauty",
+"0.66",
+"0 reviews",
+"0/5"
+],
+[
+"Blush By Erin",
+"",
+"Beauty",
+"0.83",
+"1 review",
+"5/5"
+],
+[
+"Pretty brows",
+"4684 Cass St",
+"Beauty",
+"0.9",
+"1 review",
+"1/5"
+],
+[
+"Feather Girls",
+"863 Hornblend St",
+"Beauty",
+"1.06",
+"0 reviews",
+"0/5"
+],
+[
+"Accu Spa",
+"4747 Mission Blvd",
+"Beauty",
+"1.09",
+"1 review",
+"5/5"
+]
+]
+},
+"point-loma": {
+"title": "Around Point Loma, CA",
+"desc": "There's plenty to do around Point Loma, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"82",
+"Very Walkable",
+"Walking Score"
+],
+[
+"67",
+"Bikeable",
+"Bike Score"
+],
+[
+"32",
+"Some Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Lolli San Diego Sweets",
+"2820 Historic Decatur Rd",
+"Dining",
+"1.29",
+"1 review",
+"3/5"
+],
+[
+"Intrigue Luxury Charters",
+"2838 Garrison St",
+"Active",
+"0.29",
+"3 reviews",
+"3/5"
+],
+[
+"Independence Sportfishing",
+"1403 Scott St",
+"Active",
+"0.33",
+"7 reviews",
+"4.9/5"
+],
+[
+"Josie Lynn Sportfishing",
+"1403 Scott St",
+"Active",
+"0.33",
+"9 reviews",
+"4.3/5"
+],
+[
+"Disco’s Paddle Surf",
+"5000 N Harbor Dr",
+"Active",
+"0.33",
+"184 reviews",
+"4.9/5"
+],
+[
+"Hart Yacht Services",
+"2907 Shelter Island Dr",
+"Active",
+"0.49",
+"0 reviews",
+"0/5"
+],
+[
+"Butler Marine Enterprises",
+"2608 Shelter Island Dr",
+"Active",
+"0.58",
+"6 reviews",
+"4.3/5"
+],
+[
+"Navy Base Point Loma Gym",
+"2482-2498 Mc Donough Rd",
+"Active",
+"0.66",
+"6 reviews",
+"4.3/5"
+],
+[
+"The Esplanade Public Coastal Access",
+"4461 N Harbor Dr",
+"Active",
+"0.7",
+"0 reviews",
+"0/5"
+],
+[
+"J World Sailing",
+"2240 Shelter Island Dr",
+"Active",
+"0.78",
+"18 reviews",
+"4.7/5"
+],
+[
+"Fantasy On Ice",
+"2640 Historic Decatur Rd",
+"Active",
+"0.95",
+"42 reviews",
+"3.5/5"
+],
+[
+"San Diego Jet Ski",
+"2210 Shelter Island Dr",
+"Active",
+"0.95",
+"2 reviews",
+"3/5"
+],
+[
+"Point Loma Sports Performance",
+"2751 Roosevelt Rd",
+"Active",
+"1.01",
+"0 reviews",
+"0/5"
+],
+[
+"Manup Bootcamp",
+"2500 Cushing Rd",
+"Active",
+"1.03",
+"46 reviews",
+"5/5"
+],
+[
+"Watermark",
+"",
+"Active",
+"1.19",
+"0 reviews",
+"0/5"
+],
+[
+"Captain Collective",
+"",
+"Active",
+"1.19",
+"0 reviews",
+"0/5"
+],
+[
+"Sea-Shield Yacht & Boat Premium Products",
+"1561 Shelter Island Dr",
+"Active",
+"1.3",
+"0 reviews",
+"0/5"
+],
+[
+"DarbyJ Aesthetics",
+"1180 Rosecrans St",
+"Beauty",
+"0.48",
+"0 reviews",
+"0/5"
+],
+[
+"PointInfusion - San Diego",
+"2305 Historic Decatur Rd",
+"Beauty",
+"0.8",
+"0 reviews",
+"0/5"
+],
+[
+"Lovely Nails",
+"3786 Voltaire St",
+"Beauty",
+"0.86",
+"0 reviews",
+"0/5"
+],
+[
+"Sarah Jay Esthetics",
+"",
+"Beauty",
+"1.19",
+"0 reviews",
+"0/5"
+]
+]
+},
+"san-diego": {
+"title": "Around San Diego, CA",
+"desc": "There's plenty to do around San Diego, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"15",
+"Car-Dependent",
+"Walking Score"
+],
+[
+"32",
+"Somewhat Bikeable",
+"Bike Score"
+],
+[
+"33",
+"Some Transit",
+"Transit Score"
+]
+],
+"rows": [
+[
+"Christy's Donuts",
+"8690 Aero Dr",
+"Dining · $",
+"0.64",
+"216 reviews",
+"4.5/5"
+],
+[
+"Island Town",
+"4625 Convoy St",
+"Dining · $",
+"1.32",
+"2 reviews",
+"3/5"
+],
+[
+"Nacho's Palace",
+"",
+"Dining",
+"1.44",
+"0 reviews",
+"0/5"
+],
+[
+"Nfp Accounting Technologies",
+"4540 Kearny Villa Rd",
+"Shopping",
+"0.77",
+"0 reviews",
+"0/5"
+],
+[
+"Boot Barn",
+"4411 Mercury St",
+"Shopping",
+"0.9",
+"97 reviews",
+"3.6/5"
+],
+[
+"Datamania",
+"8961 Complex Dr",
+"Shopping",
+"0.92",
+"0 reviews",
+"0/5"
+],
+[
+"Han's Dragon Martial Arts",
+"8855 Balboa Ave",
+"Active",
+"0.32",
+"0 reviews",
+"0/5"
+],
+[
+"X Performance & Training",
+"",
+"Active",
+"0.46",
+"0 reviews",
+"0/5"
+],
+[
+"Wirthwhile Fitness and Martial Arts",
+"3755 Murphy Canyon Rd",
+"Active",
+"1.1",
+"0 reviews",
+"0/5"
+],
+[
+"Your Fit Trainer",
+"3755 Murphy Canyon Rd",
+"Active",
+"1.1",
+"1 review",
+"5/5"
+],
+[
+"Kensi Walters",
+"3755 Murphy Canyon Rd",
+"Active",
+"1.1",
+"2 reviews",
+"5/5"
+],
+[
+"COC Gym",
+"5530 Overland Ave",
+"Active",
+"1.22",
+"0 reviews",
+"0/5"
+],
+[
+"Murphy Canyon Little League",
+"4503 Damato St",
+"Active",
+"1.24",
+"1 review",
+"5/5"
+],
+[
+"Consumer Directed Health Care",
+"",
+"Active",
+"1.44",
+"0 reviews",
+"0/5"
+],
+[
+"Hoopdance With Chika",
+"",
+"Active",
+"1.44",
+"0 reviews",
+"0/5"
+],
+[
+"Tam Bida",
+"4184 Convoy St",
+"Nightlife",
+"1.31",
+"0 reviews",
+"0/5"
+],
+[
+"Scott's Spot",
+"4240 Kearny Mesa Rd",
+"Beauty",
+"0.97",
+"0 reviews",
+"0/5"
+],
+[
+"Elite Nails",
+"9353 Clairemont Mesa Blvd",
+"Beauty",
+"1.01",
+"97 reviews",
+"4.2/5"
+],
+[
+"Queena Hair Lounge",
+"3332 Sandrock Rd",
+"Beauty",
+"1.02",
+"1 review",
+"5/5"
+],
+[
+"Dirty Blondes Beauty",
+"",
+"Beauty",
+"1.23",
+"0 reviews",
+"0/5"
+],
+[
+"Wellness with Dametria",
+"7969 Engineer Rd",
+"Beauty",
+"1.26",
+"8 reviews",
+"4.4/5"
+],
+[
+"Posh 21 Lash Studio",
+"4192 Convoy St",
+"Beauty",
+"1.31",
+"0 reviews",
+"0/5"
+]
+]
+},
+"solana-beach": {
+"title": "Around Solana Beach, CA",
+"desc": "There's plenty to do around Solana Beach, including shopping, dining, nightlife, parks, and more. Data provided by Walk Score and Yelp.",
+"scores": [
+[
+"72",
+"Very Walkable",
+"Walking Score"
+],
+[
+"40",
+"Somewhat Bikeable",
+"Bike Score"
+]
+],
+"rows": [
+[
+"Pacific Botanicals",
+"",
+"Dining",
+"0.32",
+"0 reviews",
+"0/5"
+],
+[
+"Mobile Waiter",
+"742 Genevieve St",
+"Dining · $$$",
+"0.52",
+"11 reviews",
+"1.2/5"
+],
+[
+"Dance with Reiko",
+"140 Solana Hills Dr",
+"Active",
+"0.18",
+"0 reviews",
+"0/5"
+],
+[
+"Global Art",
+"134 Solana Hills Dr",
+"Active",
+"0.19",
+"0 reviews",
+"0/5"
+],
+[
+"Wise & Well",
+"",
+"Active",
+"0.22",
+"0 reviews",
+"0/5"
+],
+[
+"Jordan Body Architect",
+"",
+"Active",
+"0.22",
+"2 reviews",
+"5/5"
+],
+[
+"Fitness & Wellness Insurance",
+"380 Stevens Ave",
+"Active",
+"0.28",
+"0 reviews",
+"0/5"
+],
+[
+"SeaO2",
+"",
+"Active",
+"0.32",
+"0 reviews",
+"0/5"
+],
+[
+"Surfrider Foundation",
+"",
+"Active",
+"0.32",
+"4 reviews",
+"4/5"
+],
+[
+"Horsepower Fitness",
+"722 Genevieve St",
+"Active",
+"0.51",
+"5 reviews",
+"5/5"
+],
+[
+"Odile Movement & Bodywork",
+"742 Genevieve St",
+"Active",
+"0.51",
+"0 reviews",
+"0/5"
+],
+[
+"MOVE!",
+"742 Genevieve St",
+"Active",
+"0.52",
+"0 reviews",
+"0/5"
+],
+[
+"Brotar Spine & Performance Chiropractic",
+"560 Stevens Ave",
+"Active",
+"0.52",
+"0 reviews",
+"0/5"
+],
+[
+"Body Design",
+"742 Genevieve St",
+"Active",
+"0.52",
+"1 review",
+"5/5"
+],
+[
+"Luckie Styles",
+"166 Solana Hills Dr",
+"Beauty",
+"0.21",
+"1 review",
+"5/5"
+],
+[
+"Studio SVN",
+"166 Solana Hills Dr",
+"Beauty",
+"0.21",
+"0 reviews",
+"0/5"
+],
+[
+"Tatum Boonstra",
+"166 Solana Hills Dr",
+"Beauty",
+"0.21",
+"0 reviews",
+"0/5"
+],
+[
+"Winnie Skin Care",
+"655 San Radolfo Dr",
+"Beauty",
+"0.22",
+"0 reviews",
+"0/5"
+],
+[
+"Darryl S Wong, MD",
+"",
+"Beauty",
+"0.32",
+"2 reviews",
+"5/5"
+],
+[
+"Rozalynne Woods-Zenden",
+"",
+"Beauty",
+"0.32",
+"1 review",
+"5/5"
+],
+[
+"Spa Pelle",
+"530 Lomas Santa Fe",
+"Beauty",
+"0.34",
+"28 reviews",
+"4.9/5"
+],
+[
+"Gilboa Ruth MD",
+"530 Lomas Santa Fe Dr",
+"Beauty",
+"0.38",
+"14 reviews",
+"3.1/5"
+],
+[
+"Pash Skin Studio",
+"779 Academy Dr",
+"Beauty",
+"0.45",
+"104 reviews",
+"5/5"
+],
+[
+"Permanent Makeup by Ann",
+"779 Academy Dr",
+"Beauty",
+"0.45",
+"48 reviews",
+"4.9/5"
+]
+]
+}
+}

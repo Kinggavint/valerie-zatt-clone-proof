@@ -790,3 +790,19 @@ body.page-about .sec.bio{padding:136px 0}
 .sec:has(.sitemap__h) .prose{max-width:none}
 .sitemap__h{margin-top:0}
 @media (max-width:767px){.sec:has(.sitemap__h){padding:100px 0}.sec:has(.sitemap__h) .wrap{padding:0 16px}.sitemap__h{font-size:32px;line-height:40px}}
+/* v3 neighborhood scores and POI (static values captured from her live page) */
+.poi{padding:136px 0}.poi .wrap{max-width:1440px;padding:0 62px}
+.poi .h2{text-align:center;margin-bottom:20px}
+.poi__lead{text-align:center;max-width:760px;margin:0 auto 48px;font-size:16px;line-height:22px}
+.nscores{display:flex;justify-content:center;gap:64px;flex-wrap:wrap;margin-bottom:64px}
+.nscore{display:flex;align-items:center;gap:20px}
+.nscore__chart{width:88px;height:88px;border-radius:50%;background:conic-gradient(#000 var(--p),#e5e5e5 0);display:flex;align-items:center;justify-content:center;position:relative}
+.nscore__chart::before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+.nscore__chart span{position:relative;font-family:var(--head);font-size:28px}
+.nscore h6{font-family:var(--head);font-size:18px;font-weight:400;margin:0 0 4px}.nscore small{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.npoi{overflow-x:auto}
+.npoi__table{width:100%;border-collapse:collapse;font-size:14px}
+.npoi__table th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid #000}
+.npoi__table td{padding:14px 16px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.npoi__name{display:block}.npoi__addr{display:block;font-size:12px;opacity:.7}
+@media (max-width:767px){.poi{padding:100px 0}.poi .wrap{padding:0 16px}.nscores{gap:24px;flex-direction:column;align-items:flex-start}}

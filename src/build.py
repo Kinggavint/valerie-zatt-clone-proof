@@ -321,8 +321,15 @@ def r_video_cta(s, p):
 def r_idx_placeholder(s, p):
     return f'<section class="sec idx"><div class="wrap"><h2 class="h2">{E(s.get("title") or "Property Listings")}</h2><div class="idx__box"><p class="pretitle">Coming soon</p><p>Property search is coming soon. Live listings will connect here once the San Diego MLS feed is set up.</p>{btn("Contact Valerie", "/contact")}</div></div></section>'
 
+HOODPOI = json.load(open(os.path.join(ROOT, 'src', 'hood-poi.json')))
 def r_poi_placeholder(s, p):
-    return f'<section class="sec poi"><div class="wrap"><h2 class="h2">{E(s.get("title") or "")}</h2><div class="idx__box"><p>Local scores and points of interest are coming soon.</p></div></div></section>'
+    d = HOODPOI.get((p or {}).get('path', '').split('/')[-1]) if p else None
+    if not d:
+        return f'<section class="sec poi"><div class="wrap"><h2 class="h2">{E(s.get("title") or "")}</h2></div></section>'
+    sc = ''.join(f'<div class="nscore"><div class="nscore__chart" style="--p:{E(v)}%"><span>{E(v)}</span></div><div><h6>{E(t)}</h6><small>{E(l)}</small></div></div>' for v, t, l in d['scores'])
+    rows = ''.join(f'<tr><td><span class="npoi__name">{E(n)}</span>{("<span class=npoi__addr>" + E(a) + "</span>") if a else ""}</td><td>{E(c)}</td><td>{E(mi)} miles</td><td>{E(rv)}</td><td>{E(rt)}</td></tr>' for n, a, c, mi, rv, rt in d["rows"][:10])
+    return f'''<section class="sec poi"><div class="wrap"><h2 class="h2">{E(d["title"])}</h2><p class="poi__lead">{E(d["desc"])}</p><div class="nscores">{sc}</div>
+<div class="npoi"><table class="npoi__table"><thead><tr><th>Name</th><th>Category</th><th>Distance</th><th>Reviews</th><th>Rating</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>'''
 
 def r_map_placeholder(s, p):
     return f'<section class="sec mapph"><div class="mapph__box"><p>Map coming soon</p></div></section>'
