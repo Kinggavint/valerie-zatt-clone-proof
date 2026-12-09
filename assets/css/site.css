@@ -983,7 +983,7 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
 .nshare{margin-top:48px}
 .nshare .post-share__list a{background:#000;color:#fff;border-radius:50%}
 .nshare .post-share__list svg{width:16px;height:16px}
-.npoi__title{text-transform:none}
+.npoi__title{text-transform:uppercase}
 .npoi__chip{text-transform:none;letter-spacing:0;font-size:14px;border-radius:16px;padding:8px 16px}
 .form label.form__consent{text-transform:none;letter-spacing:0;font-weight:400}
 .tl-item__author{margin-top:84px}
@@ -994,3 +994,9 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
 /* v3 home: Recent blog posts 1253 at 390, What areas FAQ 1011 at 1440 */
 @media (max-width:767px){body.page-home .sec.blogs{padding-top:24px;padding-bottom:24px}}
 @media (min-width:768px){body.page-home .sec--rich:has(.prose--faq){padding-bottom:136px}}
+
+/* QA 6f0b5a5 fixes: testimonials row gap and text color; POI heading */
+.tl-item{margin-bottom:0;color:#000}
+.tl-item__body,.tl-item__text,.tl-item__author{color:#000}
+@media (max-width:900px){.tlist__grid{gap:48px 32px}.tpager{margin-top:48px}}
+@media (max-width:767px){.npoi__title{font-size:24px;line-height:30px;margin:64px 0 8px}}
