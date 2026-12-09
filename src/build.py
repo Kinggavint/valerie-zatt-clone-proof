@@ -136,11 +136,11 @@ def r_hero_video(s, p):
   <video class="hero__media" autoplay muted loop playsinline preload="metadata" poster="{u(s.get('poster') or '')}"><source src="{u('/assets/video/hero.mp4')}" type="video/mp4"></video>
   <div class="hero__shade"></div>
   <div class="wrap hero__content">
-    <p class="pretitle">{E(s['pretitle'])}</p>
+    <div class="hero__text"><p class="pretitle">{E(s['pretitle'])}</p>
     <h1 class="hero__title">{E(s['title'])}</h1>
-    <p class="hero__sub">{E(s['subtitle'])}</p>
+    <p class="hero__sub">{E(s['subtitle'])}</p></div>
     <form class="hero__search" onsubmit="return false" aria-label="Property search (coming soon)">
-      <input type="text" disabled placeholder="Property search coming soon" aria-label="Property search coming soon">
+      <input type="text" disabled placeholder="Search coming soon" aria-label="Property search coming soon">
       <a class="hero__search-btn" href="{u('/home-search/listings')}">Search</a>
     </form>
   </div>
