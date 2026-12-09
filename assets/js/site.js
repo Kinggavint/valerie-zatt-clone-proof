@@ -78,3 +78,21 @@
   sec.querySelector('[data-f=clear]').addEventListener('click',function(){q.value='';Object.keys(ranges).forEach(function(k){ranges[k].lo.value=0;ranges[k].hi.value=100;});labels();page=1;draw();});
   labels();draw();
 })();
+// Property detail: gallery, lightbox, accordions, description toggle
+(function(){
+  var g=document.querySelector('[data-gallery]'); if(!g) return;
+  var lb=document.querySelector('[data-lightbox]'),imgs=[].slice.call(lb.querySelectorAll('img')),cells=[].slice.call(g.querySelectorAll('.pgal__cell img')),page=0,per=5;
+  function show(){cells.forEach(function(c,i){var im=imgs[(page*per+i)%imgs.length];if(!im){c.parentNode.hidden=true;return;}c.parentNode.hidden=imgs.length<=i&&imgs.length<per;c.src=im.currentSrc||im.src;c.alt=im.alt;});}
+  var pages=Math.max(1,Math.ceil(imgs.length/per));
+  document.querySelector('[data-prev]').addEventListener('click',function(){page=(page-1+pages)%pages;show();});
+  document.querySelector('[data-next]').addEventListener('click',function(){page=(page+1)%pages;show();});
+  document.querySelector('[data-open-lightbox]').addEventListener('click',function(){lb.hidden=false;document.body.style.overflow='hidden';imgs.forEach(function(i){i.loading='eager';});});
+  function close(){lb.hidden=true;document.body.style.overflow='';}
+  document.querySelector('[data-close-lightbox]').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+  show();
+  document.querySelectorAll('.pacc__head').forEach(function(h){h.addEventListener('click',function(){var a=h.parentNode,o=a.classList.toggle('is-open');h.setAttribute('aria-expanded',o);});});
+  document.querySelectorAll('.pacc').forEach(function(a,i){var first=a.parentNode.querySelector('.pacc')===a;a.classList.toggle('is-open',first);});
+  var d=document.querySelector('[data-collapse2]');
+  if(d){var b=d.querySelector('[data-toggle2]');d.classList.add('is-collapsed');if(d.querySelector('p').textContent.length<420){d.classList.remove('is-collapsed');b.remove();}else b.addEventListener('click',function(){var c=d.classList.toggle('is-collapsed');b.textContent=c?'Read More':'Read Less';});}
+})();

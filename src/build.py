@@ -430,6 +430,59 @@ def render_page(p):
         secs.append(h)
     return '\n'.join(x for x in secs if x)
 
+
+# ---------- property detail pages ----------
+DETAILS = json.load(open(os.path.join(ROOT, 'src', 'property-details.json')))
+HOODS = {}
+for _pp in C['pages']:
+    for _ss in _pp['sections']:
+        if _ss['type'] == 'hood_list':
+            for _i in _ss['items']: HOODS[_i['name']] = _i
+ACC_ICON = {'icon--sqft': '<path d="M5 5h10v10H5zM5 9h4M11 5v4" fill="none" stroke="#fff" stroke-width="1.300"/>',
+            'icon--exterior': '<path d="M4 10 10 4l6 6v6H4z" fill="none" stroke="#fff" stroke-width="1.300"/>',
+            'icon--schools': '<path d="M2 8l8-4 8 4-8 4zM5 10v4c3 2 7 2 10 0v-4" fill="none" stroke="#fff" stroke-width="1.300"/>',
+            'icon--plus': '<path d="M10 4v12M4 10h12" stroke="#fff" stroke-width="1.500"/>'}
+def money_nav(text):
+    return E(text)
+def detail_body(card, d, slug):
+    name = card['addr']; short = name.split(',')[0]
+    imgs = d['images']
+    li_all = ''.join(f'<li><img src="{u(i)}" alt="{E(a or short)}" loading="lazy" decoding="async"></li>' for i, a in imgs)
+    cells = ''.join(f'<figure class="pgal__cell pgal__cell--{n}"><img alt="" decoding="async"></figure>' for n in range(5))
+    bed, bath, sq = (card['facts'] + ['', '', ''])[:3]
+    def num(t): return t.split(' ')[0]
+    details = ''.join(f'<li><p>{l}</p><h4>{ic}{E(v)}</h4></li>' for l, ic, v in [('Bedrooms', ICON_BED, num(bed)), ('Bathrooms', ICON_BATH, num(bath)), ('Sq.Ft.', ICON_SQFT, num(sq))] if v) if len(card['facts']) == 3 else ''.join(f'<li><p>{E(f.split(" ",1)[1] if " " in f else f)}</p><h4>{E(f.split(" ")[0])}</h4></li>' for f in card['facts'])
+    gal = f'''<section class="pgal"><div class="pgal__in"><div class="pgal__grid" data-gallery><button type="button" class="pgal__all btn btn--white btn--sm" data-open-lightbox><span>View All</span></button>{cells}</div>
+<p class="pgal__courtesy">{E(d['courtesy'])}</p>
+<div class="pgal__row"><div class="pgal__info"><h3 class="pgal__price">{E(card['price'])}</h3><h1 class="pgal__addr">{E(name)}</h1></div><ul class="pgal__facts">{details}</ul><div class="pgal__arrows"><button type="button" aria-label="Previous photos" data-prev></button><button type="button" aria-label="Next photos" data-next></button></div></div></div>
+<div class="lightbox" data-lightbox hidden><button type="button" class="lightbox__close" aria-label="Close gallery" data-close-lightbox>&times;</button><ol class="lightbox__list">{li_all}</ol></div></section>'''
+    desc = f'<div class="pdesc__hl">{E(d["hl"])}</div>' + (f'<div class="pdesc__more prose" data-collapse2><p>{E(d["full"])}</p><button type="button" class="readmore2" data-toggle2>Read More</button></div>' if d['full'] else '')
+    groups = {}
+    for a in d['acc']:
+        if a['items']: groups.setdefault(a['group'], []).append(a)
+    acc_html = ''
+    for g, items in groups.items():
+        rows = ''
+        for n, a in enumerate(items):
+            body = ''.join(f'<div class="pcopy__row"><div>{E(l)}</div><div>{E(v)}</div></div>' for l, v in a['items'])
+            rows += f'<div class="pacc{" is-open" if n == 0 and g in ("Overview", "Features & Amenities") and n == 0 else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if n == 0 else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
+        acc_html += f'<div class="pdetails__sec" id="{re.sub(r"[^a-z]+","-",g.lower())}"><h2 class="h2 h2--sm">{E(g)}</h2>{rows}</div>'
+    agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
+    tabs = f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
+    gmap = f'https://www.google.com/maps?daddr={d["lat"]},{d["lng"]}' if d.get('lat') else ''
+    mp = f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box"><p>{E(short)}</p>{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
+    hood = ''
+    if d.get('hood'):
+        hn = d['hood']['title'].replace('Explore ', '', 1); hi = HOODS.get(hn)
+        if hi:
+            hood = f'<section class="phood">{img(hi["img"], hi["alt"])}<div class="phood__box"><h4>{E(d["hood"]["title"])}</h4><p>{E(d["hood"]["sub"])}</p><a href="{u(d["hood"]["href"])}">Read more</a></div></section>'
+    vt = f'<section class="pvt">{img(d["vt_img"], short)}<span class="pvt__btn">Explore in 3D</span></section>' if d.get('vt') and d.get('vt_img') else ''
+    cta = f'''<section class="pcta" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="Valerie Zatt" loading="lazy"><div><p class="label">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">License #01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
+    tail = ''
+    for ss in PAGES['/properties']['sections']:
+        if ss['type'] in ('work_with', 'instagram'): tail += R[ss['type']](ss, None)
+    return gal + tabs + mp + hood + vt + cta + tail
+
 built = []
 for p in C['pages']:
     path = p['path']
@@ -443,9 +496,16 @@ for p in C['pages']:
     title = p['title'] or 'Valerie Zatt'
     write(path, page_html(title, p['description'], body, path)); built.append(path)
 
+# Property detail pages (same paths as live)
+for c in PROPS['cards']:
+    sl = c['href'].split('/properties/')[1]; path = '/properties/' + sl
+    short = c['addr'].split(',')[0]
+    write(path, page_html(short, f"{c['addr']} | {c['price']} | {c['tag']} | Valerie Zatt", detail_body(c, DETAILS[sl], sl), path)); built.append(path)
+
 # Our own pages
 write('/privacy-policy', page_html('Privacy Policy | Valerie Zatt', 'Privacy policy for the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Privacy Policy</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide">{PRIVACY_HTML}</div></section>', '/privacy-policy')); built.append('/privacy-policy')
-links = ''.join(f'<li><a href="{u(x)}">{E(PAGES[x]["title"] if x in PAGES else x)}</a></li>' for x in sorted(built))
+PT = {'/properties/' + c['href'].split('/properties/')[1]: c['addr'] for c in PROPS['cards']}
+links = ''.join(f'<li><a href="{u(x)}">{E(PAGES[x]["title"] if x in PAGES else PT.get(x, x))}</a></li>' for x in sorted(built))
 write('/sitemap', page_html('Sitemap | Valerie Zatt', 'All pages on the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Sitemap</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide"><ul class="sitemap">{links}</ul></div></section>', '/sitemap')); built.append('/sitemap')
 # 404
 write('/404-tmp', page_html('Page not found | Valerie Zatt', '', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Page Not Found</h1></div></section><section class="sec" id="main-content"><div class="wrap prose center"><p>The page you are looking for is not here.</p>{btn("Back Home", "/")}</div></section>', '/404'))
