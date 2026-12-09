@@ -94,7 +94,7 @@
   document.querySelectorAll('.pacc__head').forEach(function(h){h.addEventListener('click',function(){var a=h.parentNode,o=a.classList.toggle('is-open');h.setAttribute('aria-expanded',o);});});
   document.querySelectorAll('.pacc').forEach(function(a,i){var first=a.parentNode.querySelector('.pacc')===a;a.classList.toggle('is-open',first);});
   var d=document.querySelector('[data-collapse2]');
-  if(d){var b=d.querySelector('[data-toggle2]');d.classList.add('is-collapsed');if(d.querySelector('p').textContent.length<420){d.classList.remove('is-collapsed');b.remove();}else b.addEventListener('click',function(){var c=d.classList.toggle('is-collapsed');b.textContent=c?'Read More':'Read Less';});}
+  if(d){var b=d.querySelector('[data-toggle2]');b.addEventListener('click',function(){var c=d.classList.toggle('is-collapsed');b.textContent=c?'Read More':'Read Less';});}
 })();
 
 /* properties: mobile Show Filters toggle */
@@ -116,3 +116,10 @@ document.querySelectorAll('[data-bslider]').forEach(function(s){
   sec.querySelector('[data-bprev]').addEventListener('click',function(){go(i-1)});
   sec.querySelector('[data-bnext]').addEventListener('click',function(){go(i+1)});
 });
+(function(){
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    function go(){ location.href = a.getAttribute('data-goto'); }
+    a.addEventListener('click', go);
+    a.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+  });
+})();

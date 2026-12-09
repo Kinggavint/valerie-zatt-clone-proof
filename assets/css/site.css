@@ -399,15 +399,15 @@ body[class^="page-properties"] .sec.insta{display:none}
 .pagent--m{display:none}
 .pf-toggle{display:none}
 /* footer: match live row spacing (properties pages only) */
-body[class^="page-properties"] .site-footer__logo img{margin-bottom:76px}
-body[class^="page-properties"] .site-footer__top{padding-bottom:38px;border-bottom:1px solid rgba(0,0,0,.15)}
-body[class^="page-properties"] .site-footer__nav{margin-top:32px}
-body[class^="page-properties"] .site-footer__nav ul{display:inline-flex;margin-left:96px;margin-top:0}
-body[class^="page-properties"] .site-footer__nav{display:flex;align-items:center}
-body[class^="page-properties"] .site-footer__nav .label{width:140px;margin:0}
-body[class^="page-properties"] .site-footer__legal{margin-top:32px;border-top:0;padding-top:47px}
-body[class^="page-properties"] .site-footer__bottom{margin-top:32px;min-height:56px;align-items:center}
-body[class^="page-properties"] .site-footer{padding-bottom:85px;position:relative}
+body .site-footer__logo img{margin-bottom:76px}
+body .site-footer__top{padding-bottom:38px;border-bottom:1px solid rgba(0,0,0,.15)}
+body .site-footer__nav{margin-top:32px}
+body .site-footer__nav ul{display:inline-flex;margin-left:96px;margin-top:0}
+body .site-footer__nav{display:flex;align-items:center}
+body .site-footer__nav .label{width:140px;margin:0}
+body .site-footer__legal{margin-top:32px;border-top:0;padding-top:47px}
+body .site-footer__bottom{margin-top:32px;min-height:56px;align-items:center}
+body .site-footer{padding-bottom:85px;position:relative}
 body[class^="page-properties"] .site-footer::after{content:"Your Privacy Choices";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;text-decoration:underline}
 
 /* /properties hero title box */
@@ -432,8 +432,8 @@ body.page-properties .pcollection{margin-bottom:48px}
 body.page-properties .pgn{margin:0}
 
 /* work with: narrower box so the title wraps like live */
-body[class^="page-properties"] .workwith{padding:136px var(--pad)}
-body[class^="page-properties"] .workwith__box{max-width:658px;padding:75px 69px}
+body .workwith{padding:136px var(--pad)}
+body .workwith__box{max-width:658px;padding:75px 69px}
 
 @media (min-width:768px){
  /* detail desktop */
@@ -476,14 +476,14 @@ body[class^="page-properties"] .workwith__box{max-width:658px;padding:75px 69px}
  body.page-properties .propsec[data-props="past"] .pf-toggle{margin-bottom:48px}
  body.page-properties .pitem,body.page-properties .pitem:nth-child(even){gap:16px;margin-bottom:32px}
  body.page-properties .pitem__img img{aspect-ratio:358/292}
- body[class^="page-properties"] .workwith{padding:100px 16px}
- body[class^="page-properties"] .workwith__box{padding:35px 20px}
- body[class^="page-properties"] .site-footer{padding:80px 0 121px}
- body[class^="page-properties"] .site-footer .wrap{padding-left:16px;padding-right:16px}
- body[class^="page-properties"] .site-footer__logo img{margin-bottom:32px}
- body[class^="page-properties"] .site-footer__top{flex-direction:column;padding-bottom:38px}
- body[class^="page-properties"] .site-footer__cols{flex-direction:column;gap:16px}
- body[class^="page-properties"] .site-footer__social{margin-top:32px}
+ body .workwith{padding:100px 16px}
+ body .workwith__box{padding:35px 20px}
+ body .site-footer{padding:80px 0 121px}
+ body .site-footer .wrap{padding-left:16px;padding-right:16px}
+ body .site-footer__logo img{margin-bottom:32px}
+ body .site-footer__top{flex-direction:column;padding-bottom:38px}
+ body .site-footer__cols{flex-direction:column;gap:16px}
+ body .site-footer__social{margin-top:32px}
  /* detail mobile */
  body[class*="page-properties-"] .ptabs{display:none}
  body[class*="page-properties-"] .pgal{padding-top:48px}
@@ -514,27 +514,27 @@ body[class^="page-properties"] .workwith__box{max-width:658px;padding:75px 69px}
 }
 
 /* v2b: close remaining height gaps on /properties and detail pages */
-body[class^="page-properties"] .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:28.75px;margin-bottom:40px}
-body[class^="page-properties"] .workwith__box .btn{margin-top:16px}
-body[class^="page-properties"] .workwith__or{margin-top:42px;margin-bottom:32px}
+body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:28.75px;margin-bottom:40px}
+body .workwith__box .btn{margin-top:16px}
+body .workwith__or{margin-top:42px;margin-bottom:32px}
 @media (max-width:767px){
  body .intro--page{padding-left:16px;padding-right:16px}
  body .intro__box{width:100%}
  body.page-properties .pitem__facts{margin-bottom:57px}
  body.page-properties .pitem__bottom{padding-top:40px}
  body.page-properties .pitem__desc{font-size:16px;margin-bottom:24px}
- body[class^="page-properties"] .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:27.4px}
- body[class^="page-properties"] .site-footer__top{min-height:451px}
- body[class^="page-properties"] .site-footer__nav{min-height:228px}
- body[class^="page-properties"] .site-footer__legal{min-height:702px}
- body[class^="page-properties"] .site-footer__bottom{min-height:142px}
+ body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:27.4px}
+ body .site-footer__top{min-height:451px}
+ body .site-footer__nav{min-height:228px}
+ body .site-footer__legal{min-height:702px}
+ body .site-footer__bottom{min-height:142px}
  body[class*="page-properties-"] .pgal__courtesy{margin-top:8px}
  body[class*="page-properties-"] .pdetails__sec{margin-bottom:48px}
  body[class*="page-properties-"] .pagent--m{min-height:285px;margin-bottom:48px}
 }
 @media (min-width:768px){
- body[class^="page-properties"] .site-footer__top{min-height:244px}
- body[class^="page-properties"] .site-footer__legal{min-height:383px}
+ body .site-footer__top{min-height:244px}
+ body .site-footer__legal{min-height:383px}
  body[class*="page-properties-"] .pgal__row{padding:40px 0 44px}
  body[class*="page-properties-"] .pdetails__main > .pdetails__sec:last-child{margin-bottom:112px}
 }
@@ -581,7 +581,44 @@ body[class^="page-properties"] .workwith__or{margin-top:42px;margin-bottom:32px}
 .form__consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:18px}
 .form__consent input{margin-top:3px;flex:none}
 @media (max-width:767px){
- body[class^="page-properties"] .site-footer__nav{display:block}
- body[class^="page-properties"] .site-footer__nav .label{width:auto;margin:0 0 6px}
- body[class^="page-properties"] .site-footer__nav ul{display:flex;margin-left:0;margin-top:12px}
+ body .site-footer__nav{display:block}
+ body .site-footer__nav .label{width:auto;margin:0 0 6px}
+ body .site-footer__nav ul{display:flex;margin-left:0;margin-top:12px}
+}
+/* v3: header contact pill shows the phone like live */
+.pill--contact{font-size:0}
+.pill--contact::before{content:attr(data-phone);font-size:12px}
+.site-nav a[role=button],.site-footer__nav a[role=button]{cursor:pointer}
+.site-footer__marks img{width:100px;height:auto;display:block}
+/* v3: property description short/full like live */
+.pdesc__more .pdesc__short{display:none}
+.pdesc__more.is-collapsed .pdesc__full{display:none}
+.pdesc__more.is-collapsed .pdesc__short{display:block;-webkit-line-clamp:unset}
+.pdesc__more.is-collapsed p.pdesc__short{display:block}
+/* v3: explore card as a padded section */
+body[class*="page-properties-"] .phood{margin:0 auto;padding:136px 0}
+/* v3: I'm interested in band, light panel over a right-side photo */
+.pcta{position:relative;background:#fff}
+.pcta__bg{position:absolute;top:0;right:0;width:66.67%;height:85%;background-size:cover;background-position:center}
+.pcta__box{position:relative}
+.pcta__l{text-align:center}
+.pcta__l .pretitle{display:inline-block;border-bottom:1px solid #000;padding-bottom:8px}
+.pcta__r{flex-direction:column;text-align:center;gap:16px}
+.pcta__call{font-family:var(--head);font-size:20px;text-transform:uppercase;margin:0 0 4px}
+.pcta__name{font-family:var(--body);font-size:14px;letter-spacing:.06em}
+.pcta__or{position:relative;color:#777;text-transform:none}
+@media (max-width:767px){
+ body[class*="page-properties-"] .phood{padding:100px 16px}
+ .pcta__bg{width:100%;height:70%}
+}
+body[class*="page-properties-"] .phood__box{bottom:136px}
+@media (max-width:767px){body[class*="page-properties-"] .phood__box{bottom:100px}}
+/* v3: phone property cards to live box sizes */
+@media (max-width:767px){
+ body.page-properties .pitem__addr{font-size:14px;line-height:26px;margin:0}
+ body.page-properties .pitem__price{font-size:24px;line-height:30px;margin:0}
+ body.page-properties .pitem__facts{margin:16px 0 40px}
+ body.page-properties .pitem__bottom{padding-top:40px}
+ body.page-properties .pitem__label{font-size:12px;line-height:16px;margin:0 0 8px}
+ body.page-properties .pitem__desc{line-height:22px;min-height:110px;max-height:110px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;margin:0 0 24px}
 }

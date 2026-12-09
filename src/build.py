@@ -66,7 +66,7 @@ def social_key(h):
         if k in h: return k
     return 'compass'
 def socials(links, cls='socials'):
-    items = ''.join(f'<li><a href="{h}" target="_blank" rel="noopener" aria-label="{social_key(h).title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOCIAL_ICONS[social_key(h)]}</svg></a></li>' for h in links)
+    items = ''.join(f'<li><a href="{h}" target="_blank" rel="noopener" aria-label="{'Brokerage' if social_key(h) == 'compass' else social_key(h).title()}"><svg viewBox="0 0 24 24" aria-hidden="true">{SOCIAL_ICONS[social_key(h)]}</svg></a></li>' for h in links)
     return f'<ul class="{cls}">{items}</ul>'
 SOCIALS = ['https://www.facebook.com/coastalrealestatebroker/', 'https://www.instagram.com/valerie.zatt/', 'https://www.linkedin.com/in/valerie-zatt-7471a41a/', 'https://www.yelp.com/biz/valerie-zatt-sothebys-international-realty-san-diego', 'https://www.zillow.com/profile/vmarrone3', 'https://www.compass.com/agents/valerie-zatt/']
 
@@ -77,14 +77,14 @@ SIDE = [[('Home', '/'), ('About Valerie', '/about'), ('Portfolio', '/properties'
         [('Compass Concierge', '/compass-concierge'), ('My Search Portal', '/home-search/listings')]]
 
 def header():
-    nav = ''.join(f'<li><a href="{u(h)}">{E(t)}</a></li>' for t, h in NAV)
+    nav = ''.join((f'<li><a role="button" data-goto="{u(h)}" tabindex="0">{E(t)}</a></li>' if h == '/contact' else f'<li><a href="{u(h)}">{E(t)}</a></li>') for t, h in NAV)
     side = ''.join('<ul>' + ''.join(f'<li><a href="{u(h)}">{E(t)}</a></li>' for t, h in g) + '</ul>' for g in SIDE)
     return f'''<header class="site-header" id="top">
   <div class="site-header__in">
     <a class="site-header__logo" href="{u('/')}"><img src="{u(LOGO_LIGHT)}" alt="Compass" width="190" height="24"></a>
     <nav class="site-nav" aria-label="Main"><ul>{nav}</ul></nav>
     <div class="site-header__actions">
-      <a class="pill pill--outline" href="{TEL}">{PHONE}</a>
+      <a class="pill pill--outline pill--contact" href="tel:8588827932" data-phone="{PHONE}">Contact Us</a>
       <button class="burger" type="button" aria-label="Open menu" aria-controls="sidemenu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -105,10 +105,10 @@ EHO_SVG = '''<svg class="eho" viewBox="0 0 64 64" role="img" aria-label="Equal H
 REALTOR_SVG = '''<svg class="realtor" viewBox="0 0 64 64" role="img" aria-label="REALTOR"><rect x="4" y="4" width="56" height="56" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 48V16h14c7 0 11 4 11 10 0 5-3 8-7 9l9 13h-8l-8-12h-4v12zm7-18h6c3 0 5-1 5-4s-2-4-5-4h-6z"/></svg>'''
 
 def footer():
-    nav = ''.join(f'<li><a href="{u(h)}">{E(t.upper())}</a></li>' for t, h in [('Home','/')]+NAV[:2]+[('Home Valuation','/home-valuation'),('Search Homes','/home-search/listings'),("Let's Connect",'/contact')])
+    nav = ''.join((f'<li><a role="button" data-goto="{u(h)}" tabindex="0">{E(t.upper())}</a></li>' if h == '/contact' else f'<li><a href="{u(h)}">{E(t.upper())}</a></li>') for t, h in [('Home','/')]+NAV[:2]+[('Home Valuation','/home-valuation'),('Search Homes','/home-search/listings'),("Let's Connect",'/contact')])
     return f'''<footer class="site-footer">
   <div class="wrap">
-    <a class="site-footer__logo" href="{u('/')}"><img src="{u(LOGO_DARK)}" alt="Compass" width="210" height="27" loading="lazy"></a>
+    <div class="site-footer__logo"><img src="{u(LOGO_DARK)}" alt="Compass" width="210" height="27" loading="lazy"></div>
     <div class="site-footer__top">
       <div class="site-footer__agent">
         <p class="site-footer__name">Valerie Zatt</p>
@@ -123,13 +123,12 @@ def footer():
     <div class="site-footer__legal">
       <p class="site-footer__dre">VALERIE ZATT | CA DRE# 01444780<br>COMPASS CALIFORNIA III, INC. | CA DRE# 01527365</p>
       <p class="small">This information is deemed reliable but not guaranteed. You should rely on this information only to decide whether or not to further investigate a particular property. BEFORE MAKING ANY OTHER DECISION, YOU SHOULD PERSONALLY INVESTIGATE THE FACTS (e.g. square footage and lot size) with the assistance of an appropriate professional. You may use this information only to identify properties you may be interested in investigating further. All uses except for personal, non-commercial use in accordance with the foregoing purpose are prohibited. Redistribution or copying of this information, any photographs or video tours is strictly prohibited. This information is derived from the Internet Data Exchange (IDX) service provided by San Diego MLS. Displayed property listings may be held by a brokerage firm other than the broker and/or agent responsible for this display. The information and any photographs and video tours and the compilation from which they are derived are protected by copyright. Compilation &copy; 2026 San Diego MLS.</p>
-      <p class="small">Valerie Zatt is a real estate salesperson licensed by the state of California affiliated with Compass. <a href="https://www.compass.com" target="_blank" rel="noopener">Compass</a> is a real estate broker licensed by the state of California and abides by equal housing opportunity laws. All material presented herein is intended for informational purposes only. Information is compiled from sources deemed reliable but is subject to errors, omissions, changes in price, condition, sale, or withdrawal without notice. No statement is made as to accuracy of any description. All measurements and square footages are approximate. This is not intended to solicit property already listed. Nothing herein shall be construed as legal, accounting or other professional advice outside the realm of real estate brokerage.</p>
-      <div class="site-footer__marks">{REALTOR_SVG}{EHO_SVG}<span>Equal Housing Opportunity</span></div>
+      <p class="small">Valerie Zatt is a real estate salesperson licensed by the state of California affiliated with Compass. <a href="http://compass.com" target="_blank" rel="noopener">Compass</a> is a real estate broker licensed by the state of California and abides by equal housing opportunity laws. All material presented herein is intended for informational purposes only. Information is compiled from sources deemed reliable but is subject to errors, omissions, changes in price, condition, sale, or withdrawal without notice. No statement is made as to accuracy of any description. All measurements and square footages are approximate. This is not intended to solicit property already listed. Nothing herein shall be construed as legal, accounting or other professional advice outside the realm of real estate brokerage.</p>
+      <div class="site-footer__marks"><img src="{u('/assets/img/realtor-eho-dark.png')}" alt="REALTOR&reg; and Equal Housing Opportunity" width="100" height="52" loading="lazy"></div>
     </div>
     <div class="site-footer__bottom">
       <span>Copyright &copy; 2026</span>
-      <a href="{u('/privacy-policy')}">Privacy Policy</a>
-      <a href="{u('/terms-and-conditions')}">Terms</a>
+      <a href="{u('/terms-and-conditions')}">Privacy Policy</a>
       <a href="{u('/sitemap')}">Sitemap</a>
     </div>
   </div>
@@ -247,7 +246,7 @@ def r_work_with(s, p):
 </div></section>'''
 
 def r_instagram(s, p):
-    return f'<section class="sec insta"><div class="wrap"><p class="pretitle">{E(s.get("pretitle") or "Follow Me On Instagram")}</p><p class="insta__handle"><a href="https://www.instagram.com/valerie.zatt/" target="_blank" rel="noopener">@valerie.zatt</a></p></div></section>'
+    return ''
 
 def r_agent_bio(s, p):
     rows = ''.join(f'<li><span class="label">{E(a)}</span><span>{contact_link(a, b)}</span></li>' for a, b in s['contact'])
@@ -344,7 +343,7 @@ def r_properties_list(s, p):
    <div class="pf-range" data-range="price" data-min="500000" data-max="50000000"><span class="pf-range__label">Sales Price</span><span class="pf-range__v" data-lo>&lt;$500 K</span><span class="pf-range__track"><input type="range" min="0" max="100" value="0" aria-label="Minimum price"><input type="range" min="0" max="100" value="100" aria-label="Maximum price"></span><span class="pf-range__v" data-hi>$50 M+</span></div>
    <span class="pf-div"></span>
    <div class="pf-range" data-range="sqft" data-min="500" data-max="10000"><span class="pf-range__label">Sq. Ft.</span><span class="pf-range__v" data-lo>&lt;500</span><span class="pf-range__track"><input type="range" min="0" max="100" value="0" aria-label="Minimum square feet"><input type="range" min="0" max="100" value="100" aria-label="Maximum square feet"></span><span class="pf-range__v" data-hi>10 K+</span></div>
-   <button type="button" class="pf-clear" data-f="clear">Clear <i>&times;</i></button></div></div>'''
+   <button type="button" class="pf-clear" data-f="clear">Clear <svg class="pf-clear__x" viewBox="0 0 10 10" width="8" height="8" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.4"/></svg></button></div></div>'''
     filt = '<button type="button" class="pf-toggle" aria-expanded="false">Show Filters<i></i></button>' + filt
     pager = '' if featured else '<nav class="pgn" aria-label="Pagination"></nav>'
     empty = '<p class="center muted pempty" hidden>No properties match your search.</p>' if not featured else ''
@@ -464,12 +463,15 @@ def detail_body(card, d, slug):
     cells = ''.join(f'<figure class="pgal__cell pgal__cell--{n}"><img alt="" decoding="async"></figure>' for n in range(5))
     bed, bath, sq = (card['facts'] + ['', '', ''])[:3]
     def num(t): return t.split(' ')[0]
-    details = ''.join(f'<li><p>{l}</p><h4>{ic}{E(v)}</h4></li>' for l, ic, v in [('Bedrooms', ICON_BED, num(bed)), ('Bathrooms', ICON_BATH, num(bath)), ('Sq.Ft.', ICON_SQFT, num(sq))] if v) if len(card['facts']) == 3 else ''.join(f'<li><p>{E(f.split(" ",1)[1] if " " in f else f)}</p><h4>{E(f.split(" ")[0])}</h4></li>' for f in card['facts'])
+    _lab = d.get('labels') or []
+    _ic = {'Bed': ICON_BED, 'Bat': ICON_BATH, 'Sq.': ICON_SQFT}
+    _vals = [num(f) for f in card['facts']]
+    details = ''.join(f'<li><p>{E(l)}</p><h4>{_ic.get(l[:3], "")}{E(v)}</h4></li>' for l, v in zip(_lab, _vals)) if _lab and len(_lab) == len(_vals) else ''.join(f'<li><p>{l}</p><h4>{ic}{E(v)}</h4></li>' for l, ic, v in [('Bedrooms', ICON_BED, num(bed)), ('Bathrooms', ICON_BATH, num(bath)), ('Sq.Ft.', ICON_SQFT, num(sq))] if v) if len(card['facts']) == 3 else ''.join(f'<li><p>{E(f.split(" ",1)[1] if " " in f else f)}</p><h4>{E(f.split(" ")[0])}</h4></li>' for f in card['facts'])
     gal = f'''<section class="pgal"><div class="pgal__in"><div class="pgal__grid" data-gallery><button type="button" class="pgal__all btn btn--white btn--sm" data-open-lightbox><span>View All</span></button>{cells}</div>
 <p class="pgal__courtesy">{E(d['courtesy'])}</p>
 <div class="pgal__row"><div class="pgal__info"><h3 class="pgal__price">{E(card['price'])}</h3><h1 class="pgal__addr">{'' if slug == 'bridge_sdmls-250045234' else E(name)}</h1></div><ul class="pgal__facts">{details}</ul><div class="pgal__arrows"><button type="button" aria-label="Previous photos" data-prev></button><button type="button" aria-label="Next photos" data-next></button></div></div></div>
 <div class="lightbox" data-lightbox hidden><button type="button" class="lightbox__close" aria-label="Close gallery" data-close-lightbox>&times;</button><ol class="lightbox__list">{li_all}</ol></div></section>'''
-    desc = f'<div class="pdesc__hl">{E(d["hl"])}</div>' + (f'<div class="pdesc__more prose" data-collapse2><p>{E(d["full"])}</p><button type="button" class="readmore2" data-toggle2>Read More</button></div>' if d['full'] else '')
+    desc = f'<div class="pdesc__hl">{E(d["hl"])}</div>' + ((f'<div class="pdesc__more prose is-collapsed" data-collapse2><p class="pdesc__full">{E(d["full"])}</p><p class="pdesc__short">{E(d["short"])}</p><button type="button" class="readmore2" data-toggle2>Read More</button></div>' if d.get('short') else f'<div class="pdesc__more prose"><p class="pdesc__full">{E(d["full"])}</p></div>') if d['full'] else '')
     groups = {}
     for a in d['acc']:
         if a['items']: groups.setdefault(a['group'], []).append(a)
@@ -480,7 +482,7 @@ def detail_body(card, d, slug):
             body = ''.join(f'<div class="pcopy__row"><div>{E(l)}</div><div>{E(v)}</div></div>' for l, v in a['items'])
             rows += f'<div class="pacc{" is-open" if n == 0 and g in ("Overview", "Features & Amenities") and n == 0 else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if n == 0 else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
         acc_html += f'<div class="pdetails__sec" id="{re.sub(r"[^a-z]+","-",g.lower())}"><h2 class="h2 h2--sm">{E(g)}</h2>{rows}</div>'
-    agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
+    agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="{E(d.get('agent_alt',''))}" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
     agent = agent.replace('<aside class="pagent">', '<aside class="pagent pagent--side">', 1)
     agent_m = agent.replace('pagent--side', 'pagent--m')
     _k = '<div class="pdetails__sec" id="features-amenities">'
@@ -495,7 +497,7 @@ def detail_body(card, d, slug):
         if hi:
             hood = f'<section class="phood">{img(hi["img"], hi["alt"])}<div class="phood__box"><h4>{E(d["hood"]["title"])}</h4><p>{E(d["hood"]["sub"])}</p><a href="{u(d["hood"]["href"])}">Read more</a></div></section>'
     vt = f'<section class="pvt">{img(d["vt_img"], short)}<span class="pvt__btn">Explore in 3D</span></section>' if d.get('vt') and d.get('vt_img') else ''
-    cta = f'''<section class="pcta" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(DTITLES.get(slug) or short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="Valerie Zatt" loading="lazy"><div><p class="label">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">License #01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
+    cta = f'''<section class="pcta"><div class="pcta__bg" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"></div><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(DTITLES.get(slug) or short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="{E(d.get('agent_alt',''))}" loading="lazy"><div><p class="pcta__call">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">CA DRE# 01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
     tail = ''
     for ss in PAGES['/properties']['sections']:
         if ss['type'] in ('work_with', 'instagram'): tail += R[ss['type']](ss, None)
