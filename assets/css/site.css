@@ -770,7 +770,7 @@ body.page-about .sec.bio{padding:136px 0}
 /* v3 /testimonials like live */
 .tlist{padding:136px 0}
 .tlist .wrap{max-width:1440px;padding:0 62px}
-.tlist__grid{list-style:none;margin:0 auto;padding:0;max-width:826px;display:grid;grid-template-columns:381px 381px;gap:64px;justify-content:space-between}
+.tlist__grid{list-style:none;margin:0 auto;padding:0;max-width:826px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .tl-item{padding:38px 0 48px;position:relative;min-height:376px}
 .tl-item[hidden]{display:none}
 .tl-item::before{content:"\201C";display:block;font-family:var(--head);font-size:64px;line-height:48px;margin-bottom:24px}
@@ -806,3 +806,4 @@ body.page-about .sec.bio{padding:136px 0}
 .npoi__table td{padding:14px 16px;border-bottom:1px solid #e5e5e5;vertical-align:top}
 .npoi__name{display:block}.npoi__addr{display:block;font-size:12px;opacity:.7}
 @media (max-width:767px){.poi{padding:100px 0}.poi .wrap{padding:0 16px}.nscores{gap:24px;flex-direction:column;align-items:flex-start}}
+@media (max-width:900px){.tlist__grid{grid-template-columns:1fr;gap:32px}}
