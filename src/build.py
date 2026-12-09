@@ -22,7 +22,6 @@ def u(path):
     q = ''
     if '?' in path: path = path.split('?', 1)[0]
     if path.startswith('/home-search'): path = '/home-search/listings'
-    if path.startswith('/properties/'): path = '/properties'
     if path in ('', '/'): return BASE + '/' + frag
     return BASE + path.rstrip('/') + '/' + frag
 
@@ -152,14 +151,17 @@ def r_hero_video(s, p):
   </div>
 </section>'''
 
+INTRO_DOWN_SRC = '''<a class="intro__down" href="#main-content" aria-label="Scroll to content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>'''
+
 def r_intro(s, p):
     k = s.get('kind')
     image = s.get('img') or s.get('bgimg') or s.get('css', {}).get('bgurl')
     if k == 'blog':
         image = s.get('img') or image
-        return f'''<section class="intro intro--post"{bg_inline(image, s)}><div class="wrap intro__post"><h1 class="h-post">{E(s['title'])}</h1><p class="intro__date">{E(s['desc'])}</p></div></section>'''
+        return f'''<section class="intro intro--post"{bg_inline(image, s)}><div class="intro__postbox"><h1 class="h-post">{E(s['title'])}</h1>{INTRO_DOWN_SRC}</div><p class="intro__date wrap">{E(s['desc'])}</p></section>'''
     if k == 'hood':
-        return f'''<section class="intro intro--hood"{bg_inline(image, s)}><div class="wrap intro__hood"><p class="pretitle">{E(s['pretitle'])}</p><h1 class="h1">{E(s['title'])}</h1><p class="intro__coords">{E(s['desc'])}</p></div></section>'''
+        down = re.search(r'<a class="intro__down".*?</a>', INTRO_DOWN_SRC).group(0)
+        return f'''<section class="intro intro--hood"{bg_inline(image, s)}><div class="intro__hoodbox"><p class="pretitle">{E(s['pretitle'])}</p><h1 class="h1">{E(s['title'])}</h1><p class="intro__coords">{E(s['desc'])}</p>{down}</div></section>'''
     return f'''<section class="intro intro--page"{bg_inline(image, s)}><div class="intro__box"><h1 class="h1">{E(s['title'])}</h1><a class="intro__down" href="#main-content" aria-label="Scroll to content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div></section>'''
 
 def bg_inline(image, s):
@@ -223,13 +225,18 @@ def r_hood_slider(s, p):
 <div class="hoods__grid"><div class="hoods__list"><ul>{lst}</ul><div class="btns">{b}</div></div><div class="hoods__cards">{cards}</div></div></div></section>'''
 
 def r_blog_slider(s, p):
-    items = s['items'][:4]
+    items = s['items']
     if not items: return ''
-    first, rest = items[0], items[1:]
-    side = ''.join(f'<a class="bmini" href="{u(i["href"])}">{img(i["img"], i["alt"])}<div><h3>{E(i["title"])}</h3>{("<span class=tag>"+E(i["tag"])+"</span>") if i["tag"] else ""}</div></a>' for i in rest)
     b = ''.join(btn(x['text'], x['href']) for x in s['buttons'])
-    return f'''<section class="sec blogs"><div class="wrap"><div class="sec-head"><p class="pretitle pretitle--line">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2></div>
-<div class="blogs__grid"><a class="bbig" href="{u(first['href'])}">{img(first['img'], first['alt'])}<h3>{E(first['title'])}</h3></a><div class="blogs__side">{side}</div></div><div class="btns">{b}</div></div></section>'''
+    slides = ''
+    for k in range(0, len(items), 4):
+        cards = ''
+        for i in items[k:k+4]:
+            tag = f'<span class="bcard__tag">{E(i["tag"])}</span>' if i.get('tag') else ''
+            cards += f'<a class="bcard" href="{u(i["href"])}"><div class="bcard__img">{img(i["img"], i["alt"])}{tag}</div><h3 class="bcard__title">{E(i["title"])}</h3></a>'
+        slides += f'<div class="bslide{" is-active" if k == 0 else ""}">{cards}</div>'
+    return f'''<section class="sec blogs"><div class="wrap"><div class="sec-head center"><p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2></div>
+<div class="bcarousel" data-bslider><div class="bcarousel__track">{slides}</div></div><div class="bcarousel__foot"><div class="btns">{b}</div><div class="bcarousel__arrows"><button class="arrow arrow--prev" type="button" aria-label="Previous blog posts" data-bprev></button><button class="arrow arrow--next" type="button" aria-label="Next blog posts" data-bnext></button></div></div></div></section>'''
 
 def r_work_with(s, p):
     return f'''<section class="sec workwith"{bgstyle(s, 'rgba(0,0,0,.2)')}><div class="workwith__box">
@@ -258,7 +265,7 @@ def r_contact_form(s, p):
 <p>VALERIE ZATT | CA DRE# 01444780<br><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>7863 Girard Avenue #210<br>La Jolla, CA 92037</p></div>
 <form class="form" onsubmit="return false" aria-label="Contact form (placeholder)">
 <label>Name<input type="text" disabled></label><label>Phone<input type="tel" disabled></label><label>Email<input type="email" disabled></label><label>Your Message<textarea rows="4" disabled></textarea></label>
-<p class="small">Opt In/Disclaimer Consent: I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</p>
+<label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>Opt In/Disclaimer Consent: I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</span></label>
 <button type="button" class="pill pill--dark" disabled>Send Message</button><p class="placeholder-note">Contact form placeholder. Not connected to any endpoint yet. Call or email Valerie directly.</p></form></div></section>'''
 
 def r_image_text(s, p):
@@ -338,6 +345,7 @@ def r_properties_list(s, p):
    <span class="pf-div"></span>
    <div class="pf-range" data-range="sqft" data-min="500" data-max="10000"><span class="pf-range__label">Sq. Ft.</span><span class="pf-range__v" data-lo>&lt;500</span><span class="pf-range__track"><input type="range" min="0" max="100" value="0" aria-label="Minimum square feet"><input type="range" min="0" max="100" value="100" aria-label="Maximum square feet"></span><span class="pf-range__v" data-hi>10 K+</span></div>
    <button type="button" class="pf-clear" data-f="clear">Clear <i>&times;</i></button></div></div>'''
+    filt = '<button type="button" class="pf-toggle" aria-expanded="false">Show Filters<i></i></button>' + filt
     pager = '' if featured else '<nav class="pgn" aria-label="Pagination"></nav>'
     empty = '<p class="center muted pempty" hidden>No properties match your search.</p>' if not featured else ''
     return f'''<section class="sec propsec" data-props="{'featured' if featured else 'past'}"><div class="wrap pwrap"><div class="sec-head center"><p class="pretitle pretitle--rule">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div>{filt}<div class="pcollection">{cards}</div>{empty}{pager}</div></section>'''
@@ -383,6 +391,8 @@ PRIVACY_HTML = '''<h2>Privacy Policy</h2>
 <h3>Your choices</h3><p>You can ask to see, correct or delete information you have shared by contacting <a href="mailto:valeriezatt@gmail.com">valeriezatt@gmail.com</a> or calling (858) 882-7932.</p>
 <p>Valerie Zatt, CA DRE# 01444780. COMPASS CALIFORNIA III, INC. | CA DRE# 01527365. Equal Housing Opportunity.</p>'''
 
+LD_JSON = json.dumps({"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": "https://valeriezatt.com/#organization", "name": "Valerie Zatt", "url": "https://valeriezatt.com/", "email": "valerie.zatt@compass.com", "telephone": "858-882-7932", "address": {"@type": "PostalAddress", "streetAddress": "1111 Prospect Street", "addressLocality": "Del Mar", "addressRegion": "CA", "postalCode": "92037", "addressCountry": "US"}, "award": ["San Diego Business Journal 2026 Women of Influence in Real Estate", "San Diego Business Journal 2026 Top 100 Agents and Teams", "RealTrends Verified"]}, separators=(",", ":"))
+
 def page_html(title, desc, body, path):
     return f'''<!doctype html>
 <html lang="en">
@@ -398,6 +408,7 @@ def page_html(title, desc, body, path):
 <link rel="icon" href="{u('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="{u('/assets/fonts/tenor-sans-400.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u('/assets/css/site.css')}">
+<script type="application/ld+json">{LD_JSON}</script>
 </head>
 <body class="page-{re.sub(r'[^a-z0-9]+','-',path.strip('/')) or 'home'}">
 <a class="skip" href="#main-content">Skip to content</a>
@@ -433,6 +444,8 @@ def render_page(p):
 
 # ---------- property detail pages ----------
 DETAILS = json.load(open(os.path.join(ROOT, 'src', 'property-details.json')))
+DTITLES = json.load(open(os.path.join(ROOT, 'src', 'detail-titles.json')))
+DMETA = json.load(open(os.path.join(ROOT, 'src', 'detail-meta.json')))
 HOODS = {}
 for _pp in C['pages']:
     for _ss in _pp['sections']:
@@ -454,7 +467,7 @@ def detail_body(card, d, slug):
     details = ''.join(f'<li><p>{l}</p><h4>{ic}{E(v)}</h4></li>' for l, ic, v in [('Bedrooms', ICON_BED, num(bed)), ('Bathrooms', ICON_BATH, num(bath)), ('Sq.Ft.', ICON_SQFT, num(sq))] if v) if len(card['facts']) == 3 else ''.join(f'<li><p>{E(f.split(" ",1)[1] if " " in f else f)}</p><h4>{E(f.split(" ")[0])}</h4></li>' for f in card['facts'])
     gal = f'''<section class="pgal"><div class="pgal__in"><div class="pgal__grid" data-gallery><button type="button" class="pgal__all btn btn--white btn--sm" data-open-lightbox><span>View All</span></button>{cells}</div>
 <p class="pgal__courtesy">{E(d['courtesy'])}</p>
-<div class="pgal__row"><div class="pgal__info"><h3 class="pgal__price">{E(card['price'])}</h3><h1 class="pgal__addr">{E(name)}</h1></div><ul class="pgal__facts">{details}</ul><div class="pgal__arrows"><button type="button" aria-label="Previous photos" data-prev></button><button type="button" aria-label="Next photos" data-next></button></div></div></div>
+<div class="pgal__row"><div class="pgal__info"><h3 class="pgal__price">{E(card['price'])}</h3><h1 class="pgal__addr">{'' if slug == 'bridge_sdmls-250045234' else E(name)}</h1></div><ul class="pgal__facts">{details}</ul><div class="pgal__arrows"><button type="button" aria-label="Previous photos" data-prev></button><button type="button" aria-label="Next photos" data-next></button></div></div></div>
 <div class="lightbox" data-lightbox hidden><button type="button" class="lightbox__close" aria-label="Close gallery" data-close-lightbox>&times;</button><ol class="lightbox__list">{li_all}</ol></div></section>'''
     desc = f'<div class="pdesc__hl">{E(d["hl"])}</div>' + (f'<div class="pdesc__more prose" data-collapse2><p>{E(d["full"])}</p><button type="button" class="readmore2" data-toggle2>Read More</button></div>' if d['full'] else '')
     groups = {}
@@ -468,17 +481,21 @@ def detail_body(card, d, slug):
             rows += f'<div class="pacc{" is-open" if n == 0 and g in ("Overview", "Features & Amenities") and n == 0 else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if n == 0 else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
         acc_html += f'<div class="pdetails__sec" id="{re.sub(r"[^a-z]+","-",g.lower())}"><h2 class="h2 h2--sm">{E(g)}</h2>{rows}</div>'
     agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
+    agent = agent.replace('<aside class="pagent">', '<aside class="pagent pagent--side">', 1)
+    agent_m = agent.replace('pagent--side', 'pagent--m')
+    _k = '<div class="pdetails__sec" id="features-amenities">'
+    acc_html = acc_html.replace(_k, agent_m + _k, 1) if _k in acc_html else acc_html + agent_m
     tabbar = f'<nav class="ptabs" aria-label="Property sections"><div class="wrap ptabs__in"><ul><li><a href="#description">Description</a></li><li><a href="#overview">Overview</a></li><li><a href="#features-amenities">Features &amp; Amenities</a></li></ul><a class="btn btn--dark btn--sm" href="{u('/contact')}"><span>Let\'s Connect</span></a></div></nav>'
     tabs = tabbar + f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
     gmap = f'https://www.google.com/maps?daddr={d["lat"]},{d["lng"]}' if d.get('lat') else ''
-    mp = f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box"><p>{E(short)}</p>{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
+    mp = f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box">{'' if slug == 'bridge_sdmls-250045234' else '<p>' + E(short) + '</p>'}{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
     hood = ''
     if d.get('hood'):
         hn = d['hood']['title'].replace('Explore ', '', 1); hi = HOODS.get(hn)
         if hi:
             hood = f'<section class="phood">{img(hi["img"], hi["alt"])}<div class="phood__box"><h4>{E(d["hood"]["title"])}</h4><p>{E(d["hood"]["sub"])}</p><a href="{u(d["hood"]["href"])}">Read more</a></div></section>'
     vt = f'<section class="pvt">{img(d["vt_img"], short)}<span class="pvt__btn">Explore in 3D</span></section>' if d.get('vt') and d.get('vt_img') else ''
-    cta = f'''<section class="pcta" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="Valerie Zatt" loading="lazy"><div><p class="label">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">License #01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
+    cta = f'''<section class="pcta" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(DTITLES.get(slug) or short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="Valerie Zatt" loading="lazy"><div><p class="label">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">License #01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
     tail = ''
     for ss in PAGES['/properties']['sections']:
         if ss['type'] in ('work_with', 'instagram'): tail += R[ss['type']](ss, None)
@@ -501,11 +518,11 @@ for p in C['pages']:
 for c in PROPS['cards']:
     sl = c['href'].split('/properties/')[1]; path = '/properties/' + sl
     short = c['addr'].split(',')[0]
-    write(path, page_html(short, f"{c['addr']} | {c['price']} | {c['tag']} | Valerie Zatt", detail_body(c, DETAILS[sl], sl), path)); built.append(path)
+    write(path, page_html(DTITLES.get(sl) or short, DMETA.get(sl) or f"{c['addr']} | {c['price']} | {c['tag']} | Valerie Zatt", detail_body(c, DETAILS[sl], sl), path)); built.append(path)
 
 # Our own pages
 write('/privacy-policy', page_html('Privacy Policy | Valerie Zatt', 'Privacy policy for the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Privacy Policy</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide">{PRIVACY_HTML}</div></section>', '/privacy-policy')); built.append('/privacy-policy')
-PT = {'/properties/' + c['href'].split('/properties/')[1]: c['addr'] for c in PROPS['cards']}
+PT = {'/properties/' + c['href'].split('/properties/')[1]: (DTITLES.get(c['href'].split('/properties/')[1]) or c['addr']) for c in PROPS['cards']}
 links = ''.join(f'<li><a href="{u(x)}">{E(PAGES[x]["title"] if x in PAGES else PT.get(x, x))}</a></li>' for x in sorted(built))
 write('/sitemap', page_html('Sitemap | Valerie Zatt', 'All pages on the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Sitemap</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide"><ul class="sitemap">{links}</ul></div></section>', '/sitemap')); built.append('/sitemap')
 # 404

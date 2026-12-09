@@ -96,3 +96,23 @@
   var d=document.querySelector('[data-collapse2]');
   if(d){var b=d.querySelector('[data-toggle2]');d.classList.add('is-collapsed');if(d.querySelector('p').textContent.length<420){d.classList.remove('is-collapsed');b.remove();}else b.addEventListener('click',function(){var c=d.classList.toggle('is-collapsed');b.textContent=c?'Read More':'Read Less';});}
 })();
+
+/* properties: mobile Show Filters toggle */
+document.querySelectorAll('.pf-toggle').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var f = btn.nextElementSibling;
+    if(!f || !f.classList.contains('pfilters')) return;
+    var open = f.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.firstChild.nodeValue = open ? 'Hide Filters' : 'Show Filters';
+  });
+});
+
+/* home: blog carousel (4 posts per slide, all posts) */
+document.querySelectorAll('[data-bslider]').forEach(function(s){
+  var sl=s.querySelectorAll('.bslide'),i=0;
+  function go(n){sl[i].classList.remove('is-active');i=(n+sl.length)%sl.length;sl[i].classList.add('is-active');}
+  var sec=s.closest('section');
+  sec.querySelector('[data-bprev]').addEventListener('click',function(){go(i-1)});
+  sec.querySelector('[data-bnext]').addEventListener('click',function(){go(i+1)});
+});
