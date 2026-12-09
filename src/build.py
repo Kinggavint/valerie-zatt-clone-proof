@@ -201,8 +201,10 @@ def r_rich(s, p):
 def r_standard_cta(s, p):
     if not (s.get('title') or s.get('html') or s.get('img')): return ''
     buttons = ''.join(btn(b['text'], b['href'], 'dark' if not s.get('bgimg') else 'light') for b in s.get('buttons', []))
+    h_=s.get('html') or ''
+    split_h2 = f'<h2>{E(s["title"])}</h2>' if (s.get('title') and '<h2' not in h_ and '<h1' not in h_) else ''
     if s.get('img'):
-        return f'''<section class="sec split split--{s.get('side','left')}"{bgstyle(s)}><div class="split__media">{img(s['img'], s.get('alt',''))}</div><div class="split__body prose">{fix_html(s.get('html') or '')}{('<div class="btns">'+buttons+'</div>') if buttons else ''}</div></section>'''
+        return f'''<section class="sec split split--{s.get('side','left')}"{bgstyle(s)}><div class="split__media">{img(s['img'], s.get('alt',''))}</div><div class="split__body prose">{split_h2}{fix_html(s.get('html') or '')}{('<div class="btns">'+buttons+'</div>') if buttons else ''}</div></section>'''
     tone = 'on-image' if s.get('bgimg') else 'plain'
     return f'''<section class="sec cta cta--{tone}"{bgstyle(s)}><div class="wrap cta__in"><h2 class="h2">{E(s['title'])}</h2><p>{E(s['text'])}</p>{('<div class="btns">'+buttons+'</div>') if buttons else ''}</div></section>'''
 

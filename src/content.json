@@ -4710,8 +4710,8 @@
      "bgalt": "",
      "type": "video_cta",
      "title": "Success Stories",
-     "subtitle": "\"The thing that was the most daunting for me about selling the home was how would I get it to market, based on being retired and have limited income. And that's where the Compass Concierge service was absolutely remarkable.\" Julia, Seller | Oakland 12 days on market | 47% over ask Individual results may vary. Testimonials are not intended to guarantee the same or similar results.",
-     "story_html": "<strong>Julia, Seller | Oakland</strong>",
+     "subtitle": "\"The thing that was the most daunting for me about selling the home was how would I get it to market, based on being retired and have limited income. And that's where the Compass Concierge service was absolutely remarkable.\"",
+     "story_html": "<p class=\"story-info\"><strong>Julia, Seller | Oakland</strong></p><h4>12 days on market &nbsp;|&nbsp; 47% over ask</h4><p class=\"story-disclaimer\">Individual results may vary. Testimonials are not intended to guarantee the same or similar results.</p>",
      "buttons": [
       {
        "text": "Play Video",
@@ -4762,17 +4762,17 @@
      "items": [
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "54%",
+       "value": "36%",
        "desc": "The percentage of homebuyers willing to pay more for hardwood floors"
       },
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "$400",
+       "value": "$267",
        "desc": "The potential return of every $100 you invest in staging your home"
       },
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "53%",
+       "value": "35%",
        "desc": "The percentage of sellers' agents who say staging decreases a property's time on market"
       }
      ],
