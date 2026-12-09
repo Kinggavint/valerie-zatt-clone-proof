@@ -123,13 +123,20 @@ def footer():
     <div class="site-footer__legal">
       <p class="site-footer__dre">VALERIE ZATT | CA DRE# 01444780<br>COMPASS CALIFORNIA III, INC. | CA DRE# 01527365</p>
       <p class="small">This information is deemed reliable but not guaranteed. You should rely on this information only to decide whether or not to further investigate a particular property. BEFORE MAKING ANY OTHER DECISION, YOU SHOULD PERSONALLY INVESTIGATE THE FACTS (e.g. square footage and lot size) with the assistance of an appropriate professional. You may use this information only to identify properties you may be interested in investigating further. All uses except for personal, non-commercial use in accordance with the foregoing purpose are prohibited. Redistribution or copying of this information, any photographs or video tours is strictly prohibited. This information is derived from the Internet Data Exchange (IDX) service provided by San Diego MLS. Displayed property listings may be held by a brokerage firm other than the broker and/or agent responsible for this display. The information and any photographs and video tours and the compilation from which they are derived are protected by copyright. Compilation &copy; 2026 San Diego MLS.</p>
+      <p class="site-footer__sdmls"><img src="{u('/assets/img/sdmls-logo.png')}" alt="San Diego MLS" width="255" height="26" loading="lazy"></p>
       <p class="small">Valerie Zatt is a real estate salesperson licensed by the state of California affiliated with Compass. <a href="http://compass.com" target="_blank" rel="noopener">Compass</a> is a real estate broker licensed by the state of California and abides by equal housing opportunity laws. All material presented herein is intended for informational purposes only. Information is compiled from sources deemed reliable but is subject to errors, omissions, changes in price, condition, sale, or withdrawal without notice. No statement is made as to accuracy of any description. All measurements and square footages are approximate. This is not intended to solicit property already listed. Nothing herein shall be construed as legal, accounting or other professional advice outside the realm of real estate brokerage.</p>
       <div class="site-footer__marks"><img src="{u('/assets/img/realtor-eho-dark.png')}" alt="REALTOR&reg; and Equal Housing Opportunity" width="100" height="52" loading="lazy"></div>
     </div>
     <div class="site-footer__bottom">
-      <span>Copyright &copy; 2026</span>
-      <a href="{u('/terms-and-conditions')}">Privacy Policy</a>
-      <a href="{u('/sitemap')}">Sitemap</a>
+      <img class="site-footer__lplogo" src="{u('/assets/img/luxury-presence-logo.png')}" alt="Luxury Presence" width="156" height="56" loading="lazy">
+      <div class="site-footer__copy">
+        <div class="site-footer__powered">Powered by <a href="https://www.luxurypresence.com/" target="_blank" rel="noopener">Luxury Presence</a></div>
+        <div class="site-footer__priv">
+          <span>Copyright &copy; 2026</span>
+          <a href="{u('/terms-and-conditions')}">Privacy Policy</a>
+          <a href="{u('/sitemap')}">Sitemap</a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>'''
@@ -266,7 +273,7 @@ def r_blog_slider(s, p):
 
 def r_work_with(s, p):
     return f'''<section class="sec workwith"{bgstyle(s, 'rgba(0,0,0,.2)')}><div class="workwith__box">
-  <p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2><p>{E(s['text'])}</p>
+  <p class="pretitle">{E(s['pretitle'])}</p><h2 class="h2">{E(s['title'])}</h2><p>{E(s['text'])}</p>{'<p class="workwith__blank" aria-hidden="true">&nbsp;</p>' if (p or {}).get('path') == '/testimonials' else ''}
   {btn("Let's Connect", '/contact', 'light')}
   <p class="workwith__or"><span></span>or<span></span></p>
   <p class="workwith__call">Call us at <a href="{TEL}">{E(s['phone'] or PHONE)}</a></p>
@@ -293,7 +300,7 @@ def r_contact_form(s, p):
 <p>VALERIE ZATT | CA DRE# 01444780<br><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <form class="form" onsubmit="return false" aria-label="Contact form (placeholder)">
 <label>Name<input type="text" disabled></label><label>Phone<input type="tel" disabled></label><label>Email<input type="email" disabled></label><label>Your Message<textarea rows="4" disabled></textarea></label>
-<label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</span></label>
+<label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/terms-and-conditions')}">Privacy Policy</a>.</span></label>
 <button type="button" class="pill pill--dark" disabled>Send Message</button></form></div></section>'''
 
 def r_image_text(s, p):
@@ -327,6 +334,8 @@ def r_idx_placeholder(s, p):
 
 HOODPOI = json.load(open(os.path.join(ROOT, 'src', 'hood-poi.json')))
 def r_poi_placeholder(s, p):
+    # owner 3:49 PM: remove the static walk/bike/transit scores and Points of Interest we added; the widgets are an accepted gap
+    return ''
     d = HOODPOI.get((p or {}).get('path', '').split('/')[-1]) if p else None
     if not d:
         return f'<section class="sec poi"><div class="wrap"><h2 class="h2">{E(s.get("title") or "")}</h2></div></section>'
@@ -399,7 +408,7 @@ def r_testimonials_list(s, p):
     return f'<section class="sec tlist" id="main-content"><div class="wrap"><ul class="tlist__grid" data-tpaginate="4">{li}</ul><nav class="pager tpager" aria-label="Testimonial pages"></nav></div></section>'
 
 def r_terms(s, p):
-    return f'<section class="sec"><div class="wrap prose prose--wide">{TERMS_HTML}</div></section>'
+    return f'<section class="sec terms" id="main-content"><div class="wrap"><div class="terms-and-conditions">{TERMS_HTML}</div></div></section>'
 
 R = {k[2:]: v for k, v in globals().items() if k.startswith('r_')}
 
@@ -413,13 +422,7 @@ for pp in C['pages']:
             for i in ss['items']:
                 if i.get('tag'): BLOG_TAGS[i['href']] = i['tag']
 
-TERMS_HTML = '''<h2>Terms of Use</h2>
-<p><strong>Proof site draft.</strong> This is a preview build prepared by Neural Rank Labs. Final terms will be reviewed and approved before launch.</p>
-<p>This website is provided for general information about real estate services offered by Valerie Zatt, CA DRE# 01444780, affiliated with COMPASS CALIFORNIA III, INC., CA DRE# 01527365. Content is provided as is and may change without notice. Nothing on this site is legal, tax or financial advice.</p>
-<p>Property information, market figures and neighborhood notes are compiled from sources believed reliable but are not guaranteed. Verify any detail that matters to your decision with the appropriate professional.</p>
-<p>All text, photos and graphics on this site belong to their owners and may not be copied or reused without permission. Links to outside websites are provided for convenience; we are not responsible for their content.</p>
-<p>Equal Housing Opportunity. We are committed to compliance with all federal, state and local fair housing laws.</p>
-<p>Questions about these terms: <a href="mailto:valeriezatt@gmail.com">valeriezatt@gmail.com</a> or (858) 882-7932.</p>'''
+TERMS_HTML = open(os.path.join(ROOT, 'src', 'terms-live.html'), encoding='utf-8').read()
 
 PRIVACY_HTML = '''<h2>Privacy Policy</h2>
 <p><strong>Proof site draft.</strong> This is a preview build prepared by Neural Rank Labs. The final policy will be reviewed and approved before launch.</p>
@@ -565,7 +568,6 @@ for c in PROPS['cards']:
     write(path, page_html(DTITLES.get(sl) or short, DMETA.get(sl) or f"{c['addr']} | {c['price']} | {c['tag']} | Valerie Zatt", detail_body(c, DETAILS[sl], sl), path)); built.append(path)
 
 # Our own pages
-write('/privacy-policy', page_html('Privacy Policy | Valerie Zatt', 'Privacy policy for the Valerie Zatt website.', f'<section class="intro intro--page" style="background-color:#1a1a1a"><div class="intro__box"><h1 class="h1">Privacy Policy</h1></div></section><section class="sec" id="main-content"><div class="wrap prose prose--wide">{PRIVACY_HTML}</div></section>', '/privacy-policy')); built.append('/privacy-policy')
 PT = {'/properties/' + c['href'].split('/properties/')[1]: (DTITLES.get(c['href'].split('/properties/')[1]) or c['addr']) for c in PROPS['cards']}
 links = ''.join(f'<li><a href="{u(x)}">{E(PAGES[x]["title"] if x in PAGES else PT.get(x, x))}</a></li>' for x in sorted(built))
 def _sm():

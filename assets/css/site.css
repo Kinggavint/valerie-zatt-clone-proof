@@ -407,8 +407,6 @@ body .site-footer__nav{display:flex;align-items:center}
 body .site-footer__nav .label{width:140px;margin:0}
 body .site-footer__legal{margin-top:32px;border-top:0;padding-top:47px}
 body .site-footer__bottom{margin-top:32px;min-height:56px;align-items:center}
-body .site-footer{padding-bottom:85px;position:relative}
-body[class^="page-properties"] .site-footer::after{content:"Your Privacy Choices";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;text-decoration:underline}
 
 /* /properties hero title box */
 body .intro--page{min-height:642px;margin-bottom:0;padding-bottom:0;position:relative}
@@ -514,7 +512,7 @@ body .workwith__box{max-width:658px;padding:75px 69px}
 }
 
 /* v2b: close remaining height gaps on /properties and detail pages */
-body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:28.75px;margin-bottom:40px}
+body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call):not(.workwith__blank){line-height:28.75px;margin-bottom:40px}
 body .workwith__box .btn{margin-top:16px}
 body .workwith__or{margin-top:42px;margin-bottom:32px}
 @media (max-width:767px){
@@ -523,7 +521,7 @@ body .workwith__or{margin-top:42px;margin-bottom:32px}
  body.page-properties .pitem__facts{margin-bottom:57px}
  body.page-properties .pitem__bottom{padding-top:40px}
  body.page-properties .pitem__desc{font-size:16px;margin-bottom:24px}
- body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call){line-height:27.4px}
+ body .workwith__box > p:not(.pretitle):not(.workwith__or):not(.workwith__call):not(.workwith__blank){line-height:27.4px}
  body .site-footer__top{min-height:451px}
  body .site-footer__nav{min-height:228px}
  body .site-footer__legal{min-height:702px}
@@ -884,11 +882,11 @@ body.page-contact .sec.tiles{min-height:651px;display:flex;align-items:stretch}
 body.page-contact .sec.tiles .tiles__grid{width:100%}
 @media (max-width:767px){body.page-contact .sec.tiles{min-height:1429px}body.page-contact .sec.contactf{padding-top:24px;padding-bottom:24px}}
 /* v3 footer heights like live (non-property pages) */
-body:not([class^="page-properties"]) .site-footer{padding-bottom:44px}
+body .site-footer{padding-bottom:44px}
 body .site-footer__logo img{width:250px}
 body .site-footer__legal{padding-top:62px}
 @media (max-width:767px){
- body:not([class^="page-properties"]) .site-footer{padding-bottom:80px}
+ body .site-footer{padding-bottom:80px}
  body .site-footer__logo img{width:auto;height:24px}
  body .site-footer__legal{padding-top:47px}
 }
@@ -899,9 +897,7 @@ body .site-footer__legal{padding-top:62px}
 /* v3 home testimonials: live shows only the active quote; neighbors are not visible */
 .tslide:not(.is-active){opacity:0}
 .tslide{transition:opacity .4s}
-/* v3 /1324-cottage-lane: live is footer only, with the 41px "Your Privacy Choices" bar */
-body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";display:block;height:41px;line-height:41px;text-align:center;font-size:12px;text-decoration:underline}
-@media (min-width:768px){body.page-1324-cottage-lane .site-footer{padding-bottom:41px}}
+/* v3 /1324-cottage-lane: live is footer only */
 @media (min-width:768px){body[class*="page-properties-"] .pdetails{padding-bottom:175px}}
 @media (max-width:767px){
  body[class*="page-properties-"] .pgal{min-height:668px}
@@ -1000,3 +996,55 @@ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:175
 .tl-item__body,.tl-item__text,.tl-item__author{color:#000}
 @media (max-width:900px){.tlist__grid{gap:48px 32px}.tpager{margin-top:48px}}
 @media (max-width:767px){.npoi__title{font-size:24px;line-height:30px;margin:64px 0 8px}}
+body .workwith__box > p.workwith__blank{height:49px;margin:0;line-height:49px}
+
+/* owner 3:49 PM: footer SDMLS logo and Luxury Presence logo + "Powered by" like live */
+.site-footer__sdmls{margin:0}
+.site-footer__sdmls img{display:block;width:255px;height:26px}
+body .site-footer__bottom{justify-content:space-between;align-items:center}
+.site-footer__lplogo{display:block;width:156px;height:56px}
+.site-footer__copy{display:flex;align-items:center;font-size:14px;line-height:20.02px;color:#000}
+.site-footer__priv{display:flex;align-items:center;margin-left:24px;padding-left:24px;border-left:1px solid rgba(0,0,0,.2)}
+.site-footer__priv>*{margin-left:24px;padding-left:24px;border-left:1px solid rgba(0,0,0,.2)}
+.site-footer__priv>*:first-child{margin-left:0;padding-left:0;border-left:0}
+.site-footer__copy a{text-decoration:underline}
+@media (max-width:767px){
+ body .site-footer__bottom{align-items:flex-start}
+ .site-footer__lplogo{width:100px;height:36px}
+ .site-footer__copy{flex-direction:column;align-items:flex-start;width:114px}
+ .site-footer__powered{padding-bottom:0}
+ .site-footer__powered a{display:block;padding:0 10px 10px 0}
+ .site-footer__priv{flex-direction:column;align-items:flex-start;margin:12px 0 0;padding:0;border-left:0}
+ .site-footer__priv>*{margin:0;padding:0;border-left:0}
+ .site-footer__priv a{display:block;padding:0 10px 10px 0}
+}
+
+/* owner 3:49 PM: /terms-and-conditions full live text, styled like live */
+.terms{padding:0}
+.terms-and-conditions{font-size:16px;line-height:22.08px}
+.terms-and-conditions__title{font-family:var(--head);font-size:42px;line-height:47.88px;font-weight:700;margin:84px 0;text-transform:uppercase}
+.terms-and-conditions__updated-at{margin:0 0 32px}
+.terms-and-conditions p.terms-and-conditions__paragraph{margin:0}
+.terms-and-conditions p.terms-and-conditions__sub-heading{font-weight:700;margin:0 0 16px}
+.terms-and-conditions__list{margin:0 0 26.656px 26.656px;padding:0}
+.terms-and-conditions__list-heading{font-weight:700;margin:0 0 13.328px}
+li.terms-and-conditions__paragraph{margin:0 0 13.328px}
+.terms-and-conditions__link{text-decoration:underline}
+@media (max-width:767px){.terms-and-conditions__title{font-size:28px;line-height:36.4px}}
+.terms{padding:0}
+.terms-and-conditions__body-content p.terms-and-conditions__paragraph{margin:0 0 26.656px}
+.terms-and-conditions__list p.terms-and-conditions__paragraph{margin:0 0 13.328px}
+@media (max-width:767px){.terms-and-conditions__title{margin:56px 0}}
+.terms-and-conditions{padding:120px 0}
+
+/* owner 3:49 PM: footer legal block spacing like live so the SDMLS logo sits where live has it */
+body .site-footer__legal{padding-top:0}
+body .site-footer__dre{line-height:18.62px;letter-spacing:normal;margin:0}
+body .site-footer__legal p.small{line-height:15.96px;margin:0 0 26.656px}
+body .site-footer__dre + p.small{margin-top:45.656px}
+.site-footer__sdmls{margin:0 0 26.656px}
+body .site-footer__sdmls + p.small{margin-top:26px}
+body .site-footer__marks{margin-top:16px}
+body .site-footer__legal p.site-footer__sdmls{padding-top:14px}
+@media (max-width:767px){body .site-footer__legal p.site-footer__sdmls{padding-top:32px}}
+@media (max-width:359px){.tpager{flex-wrap:nowrap;gap:0}.tpager button{margin:0 4px}}
