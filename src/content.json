@@ -4762,17 +4762,17 @@
      "items": [
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "36%",
+       "value": "54%",
        "desc": "The percentage of homebuyers willing to pay more for hardwood floors"
       },
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "$267",
+       "value": "$400",
        "desc": "The potential return of every $100 you invest in staging your home"
       },
       {
        "img": "/assets/img/testimonial-compass-logo-1-bf5a4d.webp",
-       "value": "35%",
+       "value": "53%",
        "desc": "The percentage of sellers' agents who say staging decreases a property's time on market"
       }
      ],
@@ -5364,10 +5364,6 @@
      "title": "Testimonials",
      "items": [
       {
-       "text": "I would highly recommend Valerie to anyone. She is a consummate professional and excellent at communication and negotiating in regard to her clients best interest. I will use her services again in the future.",
-       "author": "Michael P."
-      },
-      {
        "text": "Valerie has worked with us on multiple residential real estate transactions. She is always accessible and willing to present a variety of suggestions and options as we navigate the process. Despite our myriad of questions, our queries are always promptly and clearly answered. From initial search through escrow closing and beyond, Valerie watches out for our interests. She is a wealth of resources from cleaners to lenders - there is nothing she can't do! Valerie is not only a thoroughly professional and trustworthy agent, we have pretty much adopted her as family!",
        "author": "Cassandra"
       },
@@ -5402,6 +5398,10 @@
       {
        "text": "We contacted Val after hearing she was the local expert on beach area properties. Following a remodel, we decided to list our bay front condo. She advised she thought we should list the property $50K over what we were hoping for. Following her teams expert staging of the property, she listed the property and within 48 hours we had an offer for full listing. The closing was painless and we have continued to use Val on other properties. She is bright, hard-working, and tenacious. We won't look for another local agent.",
        "author": "Seller"
+      },
+      {
+       "text": "I would highly recommend Valerie to anyone. She is a consummate professional and excellent at communication and negotiating in regard to her clients best interest. I will use her services again in the future.",
+       "author": "Michael P."
       }
      ],
      "buttons": [

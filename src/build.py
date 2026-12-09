@@ -8,7 +8,7 @@ BASE = os.environ.get('BASE', '/valerie-zatt-clone-proof')
 C = json.load(open(os.path.join(ROOT, 'src', 'content.json')))
 PAGES = {p['path']: p for p in C['pages']}
 E = html.escape
-PHONE = '(858) 882-7932'; TEL = 'tel:+18588827932'; EMAIL = 'valeriezatt@gmail.com'
+PHONE = '(858) 882-7932'; TEL = 'tel:(858) 882-7932'; EMAIL = 'valeriezatt@gmail.com'
 LOGO_LIGHT = '/assets/img/d1ecfcf1-599a.png'
 LOGO_DARK = '/assets/img/5b9893f4-794e.png'
 
@@ -291,7 +291,7 @@ def r_contact_form(s, p):
 <p>VALERIE ZATT | CA DRE# 01444780<br><a href="{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <form class="form" onsubmit="return false" aria-label="Contact form (placeholder)">
 <label>Name<input type="text" disabled></label><label>Phone<input type="tel" disabled></label><label>Email<input type="email" disabled></label><label>Your Message<textarea rows="4" disabled></textarea></label>
-<label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>Opt In/Disclaimer Consent: I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</span></label>
+<label class="form__consent"><input type="checkbox" name="termsAccepted" disabled> <span>I agree to be contacted by Valerie Zatt via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="{u('/privacy-policy')}">Privacy Policy</a>.</span></label>
 <button type="button" class="pill pill--dark" disabled>Send Message</button></form></div></section>'''
 
 def r_image_text(s, p):
@@ -318,7 +318,7 @@ def r_timeline(s, p):
 def r_video_cta(s, p):
     story = f'<div class="vcta__story">{fix_html(s["story_html"])}</div>' if s.get('story_html') else ''
     return f'''<section class="sec vcta"{bgstyle(s)}><div class="wrap vcta__in"><h2 class="h2">{E(s['title'])}</h2><p>{E(s['subtitle'])}</p>{story}
-<a class="pill pill--white" href="https://www.compass.com/concierge/" target="_blank" rel="noopener">Play Video</a><p class="placeholder-note placeholder-note--light">Video player placeholder. Opens compass.com/concierge.</p></div></section>'''
+<a class="pill pill--white" href="https://www.compass.com/concierge/" target="_blank" rel="noopener">Play Video</a></div></section>'''
 
 def r_idx_placeholder(s, p):
     return f'<section class="sec idx"><div class="wrap"><h2 class="h2">{E(s.get("title") or "Property Listings")}</h2><div class="idx__box"><p class="pretitle">Coming soon</p><p>Property search is coming soon. Live listings will connect here once the San Diego MLS feed is set up.</p>{btn("Contact Valerie", "/contact")}</div></div></section>'
@@ -391,13 +391,8 @@ def r_properties_list(s, p):
     return f'''<section class="sec propsec" data-props="{'featured' if featured else 'past'}"><div class="wrap pwrap"><div class="sec-head center"><p class="pretitle pretitle--rule">{E(s["pretitle"])}</p><h2 class="h2">{E(s["title"])}</h2></div>{filt}<div class="pcollection">{cards}</div>{empty}{pager}</div></section>'''
 
 def r_testimonials_list(s, p):
-    items = []
-    for ss in PAGES['/']['sections']:
-        if ss['type'] == 'testimonials_slider':
-            items = list(ss['items'])
-    def trunc(t):
-        return t if len(t) <= 249 else t[:250].rstrip() + '...'
-    li = ''.join(f'<li class="tl-item" data-full="{E(i["text"])}"><div class="tl-item__body">{E(trunc(i["text"]))}{" <button type=button class=tl-item__more>read more</button>" if len(i["text"]) > 249 else ""}</div><p class="tl-item__author">{E(i["author"])}</p></li>' for i in items)
+    items = json.load(open(os.path.join(ROOT, 'src', 'testimonials-list.json')))
+    li = ''.join(f'<li class="tl-item" data-full="{E(i["full"])}" data-short="{E(i["shown"])}"><div class="tl-item__body"><span class="tl-item__text">{E(i["shown"])}</span>{" <button type=button class=tl-item__more>read more</button>" if i["more"] else ""}</div><p class="tl-item__author">{E(i["author"])}</p></li>' for i in items)
     return f'<section class="sec tlist" id="main-content"><div class="wrap"><ul class="tlist__grid" data-tpaginate="4">{li}</ul><nav class="pager tpager" aria-label="Testimonial pages"></nav></div></section>'
 
 def r_terms(s, p):
@@ -508,11 +503,14 @@ def detail_body(card, d, slug):
     _ic = {'Bed': ICON_BED, 'Bat': ICON_BATH, 'Sq.': ICON_SQFT}
     _vals = [num(f) for f in card['facts']]
     details = ''.join(f'<li><p>{E(l)}</p><h4>{_ic.get(l[:3], "")}{E(v)}</h4></li>' for l, v in zip(_lab, _vals)) if _lab and len(_lab) == len(_vals) else ''.join(f'<li><p>{l}</p><h4>{ic}{E(v)}</h4></li>' for l, ic, v in [('Bedrooms', ICON_BED, num(bed)), ('Bathrooms', ICON_BATH, num(bath)), ('Sq.Ft.', ICON_SQFT, num(sq))] if v) if len(card['facts']) == 3 else ''.join(f'<li><p>{E(f.split(" ",1)[1] if " " in f else f)}</p><h4>{E(f.split(" ")[0])}</h4></li>' for f in card['facts'])
-    gal = f'''<section class="pgal"><div class="pgal__in"><div class="pgal__grid" data-gallery><button type="button" class="pgal__all btn btn--white btn--sm" data-open-lightbox><span>View All</span></button>{cells}</div>
+    view_all = '<button type="button" class="pgal__all btn btn--white btn--sm" data-open-lightbox><span>View All</span></button>' if len(imgs) > 1 else ''
+    gal = f'''<section class="pgal"><div class="pgal__in"><div class="pgal__grid" data-gallery>{view_all}{cells}</div>
 <p class="pgal__courtesy">{E(d['courtesy'])}</p>
 <div class="pgal__row"><div class="pgal__info"><h3 class="pgal__price">{E(card['price'])}</h3><h1 class="pgal__addr">{'' if slug == 'bridge_sdmls-250045234' else E(name)}</h1></div><ul class="pgal__facts">{details}</ul><div class="pgal__arrows"><button type="button" aria-label="Previous photos" data-prev></button><button type="button" aria-label="Next photos" data-next></button></div></div></div>
 <div class="lightbox" data-lightbox hidden><button type="button" class="lightbox__close" aria-label="Close gallery" data-close-lightbox>&times;</button><ol class="lightbox__list">{li_all}</ol></div></section>'''
     desc = f'<div class="pdesc__hl">{E(d["hl"])}</div>' + ((f'<div class="pdesc__more prose is-collapsed" data-collapse2><p class="pdesc__full">{E(d["full"])}</p><p class="pdesc__short">{E(d["short"])}</p><button type="button" class="readmore2" data-toggle2>Read More</button></div>' if d.get('short') else f'<div class="pdesc__more prose"><p class="pdesc__full">{E(d["full"])}</p></div>') if d['full'] else '')
+    _first = {}
+    for a in d['acc']: _first.setdefault(a['group'], a['title'])
     groups = {}
     for a in d['acc']:
         if a['items']: groups.setdefault(a['group'], []).append(a)
@@ -521,7 +519,7 @@ def detail_body(card, d, slug):
         rows = ''
         for n, a in enumerate(items):
             body = ''.join(f'<div class="pcopy__row"><div>{E(l)}</div><div>{E(v)}</div></div>' for l, v in a['items'])
-            rows += f'<div class="pacc{" is-open" if n == 0 and g in ("Overview", "Features & Amenities") and n == 0 else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if n == 0 else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
+            rows += f'<div class="pacc{" is-open" if n == 0 and a["title"] == _first[g] and g in ("Overview", "Features & Amenities") else ""}"><button type="button" class="pacc__head" aria-expanded="{"true" if (n == 0 and a["title"] == _first[g]) else "false"}"><span class="pacc__icon"><svg viewBox="0 0 20 20" aria-hidden="true">{ACC_ICON.get(a["icon"], ACC_ICON["icon--plus"])}</svg></span><h4>{E(a["title"])}</h4><i></i></button><div class="pacc__body">{body}</div></div>'
         acc_html += f'<div class="pdetails__sec" id="{re.sub(r"[^a-z]+","-",g.lower())}"><h2 class="h2 h2--sm">{E(g)}</h2>{rows}</div>'
     agent = f'''<aside class="pagent"><img src="{u('/assets/img/prop-agent-avatar.webp')}" alt="{E(d.get('agent_alt',''))}" width="48" height="48"><p class="pagent__name">Valerie Zatt</p><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></aside>'''
     agent = agent.replace('<aside class="pagent">', '<aside class="pagent pagent--side">', 1)
@@ -531,14 +529,14 @@ def detail_body(card, d, slug):
     tabbar = f'<nav class="ptabs" aria-label="Property sections"><div class="wrap ptabs__in"><ul><li><a href="#description">Description</a></li><li><a href="#overview">Overview</a></li><li><a href="#features-amenities">Features &amp; Amenities</a></li></ul><a class="btn btn--dark btn--sm" href="{u('/contact')}"><span>Let\'s Connect</span></a></div></nav>'
     tabs = tabbar + f'''<section class="pdetails" id="main-content"><div class="wrap pdetails__grid"><div class="pdetails__main"><div class="pdetails__sec" id="description"><h2 class="h2 h2--sm">Property Description</h2><div class="pdesc">{desc}</div></div>{acc_html}</div><div class="pdetails__side">{agent}</div></div></section>'''
     gmap = f'https://www.google.com/maps?daddr={d["lat"]},{d["lng"]}' if d.get('lat') else ''
-    mp = f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box">{'' if slug == 'bridge_sdmls-250045234' else '<p>' + E(short) + '</p>'}{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
+    mp = '' if slug == 'bridge_sdmls-250045234' else f'<section class="pmap"><div class="pmap__ph"><p>Map coming soon</p></div><div class="pmap__box">{'' if slug == 'bridge_sdmls-250045234' else '<p>' + E(short) + '</p>'}{("<a class=btn-lite href="+chr(34)+gmap+chr(34)+" target=_blank rel=noopener>Navigate</a>") if gmap else ""}</div></section>'
     hood = ''
     if d.get('hood'):
         hn = d['hood']['title'].replace('Explore ', '', 1); hi = HOODS.get(hn)
         if hi:
             hood = f'<section class="phood">{img(hi["img"], hi["alt"])}<div class="phood__box"><h4>{E(d["hood"]["title"])}</h4><p>{E(d["hood"]["sub"])}</p><a href="{u(d["hood"]["href"])}">Read more</a></div></section>'
     vt = f'<section class="pvt">{img(d["vt_img"], short)}<span class="pvt__btn">Explore in 3D</span></section>' if d.get('vt') and d.get('vt_img') else ''
-    cta = f'''<section class="pcta"><div class="pcta__bg" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"></div><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(DTITLES.get(slug) or short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="{E(d.get('agent_alt',''))}" loading="lazy"><div><p class="pcta__call">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">CA DRE# 01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
+    cta = f'''<section class="pcta"><div class="pcta__bg" style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url({u('/assets/img/prop-agent-bg.webp')})"></div><div class="pcta__box"><div class="pcta__l"><p class="pretitle">I'm Interested In</p><h2 class="h2">{E(DTITLES.get(slug) or short)}</h2><a class="btn btn--dark" href="{u('/contact')}"><span>Inquire Here</span></a></div><div class="pcta__or">or</div><div class="pcta__r"><img src="{u('/assets/img/dff4c733-1a57.webp')}" alt="{E(d.get('agent_alt',''))}" loading="lazy"><div><p class="pcta__call">Call</p><p class="pcta__name">Valerie Zatt</p><p class="small">License #01444780</p><a href="{TEL}">{PHONE}</a></div></div></div></section>'''
     tail = ''
     for ss in PAGES['/properties']['sections']:
         if ss['type'] in ('work_with', 'instagram'): tail += R[ss['type']](ss, None)

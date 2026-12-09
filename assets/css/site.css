@@ -900,7 +900,6 @@ body .site-footer__legal{padding-top:62px}
 .tslide:not(.is-active){opacity:0}
 .tslide{transition:opacity .4s}
 /* v3 /1324-cottage-lane: live is footer only, with the 41px "Your Privacy Choices" bar */
-body.page-1324-cottage-lane .site-header{display:none}
 body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";display:block;height:41px;line-height:41px;text-align:center;font-size:12px;text-decoration:underline}
 @media (min-width:768px){body.page-1324-cottage-lane .site-footer{padding-bottom:41px}}
 @media (min-width:768px){body[class*="page-properties-"] .pdetails{padding-bottom:175px}}
@@ -908,3 +907,6 @@ body.page-1324-cottage-lane .site-footer::after{content:"Your Privacy Choices";d
  body[class*="page-properties-"] .pgal{min-height:668px}
  body[class*="page-properties-"] .pdetails{padding-bottom:160px}
 }
+/* v3 /testimonials: white page, no beige cards, READ MORE like live */
+.tl-item{background:transparent}
+.tl-item__more{text-transform:uppercase;font-size:12px;letter-spacing:.1em;margin-left:4px}
