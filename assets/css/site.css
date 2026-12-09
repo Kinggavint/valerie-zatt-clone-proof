@@ -767,3 +767,18 @@ body.page-about .sec.bio{padding:136px 0}
  body.page-about .sec--rich{min-height:496px}
  body.page-about .sec.simplecta{min-height:381px}
 }
+/* v3 /testimonials like live */
+.tlist{padding:136px 0}
+.tlist .wrap{max-width:1440px;padding:0 62px}
+.tlist__grid{list-style:none;margin:0 auto;padding:0;max-width:826px;display:grid;grid-template-columns:381px 381px;gap:64px;justify-content:space-between}
+.tl-item{padding:38px 0 48px;position:relative;min-height:376px}
+.tl-item[hidden]{display:none}
+.tl-item::before{content:"\201C";display:block;font-family:var(--head);font-size:64px;line-height:48px;margin-bottom:24px}
+.tl-item__body{font-size:16px;line-height:22.08px}
+.tl-item__more{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.tl-item__author{font-size:14px;line-height:19.32px;margin:24px 0 0}
+.tpager{display:flex;justify-content:center;align-items:center;margin-top:80px}
+.tpager button{border:0;border-radius:0;background:none;color:#000;width:40px;height:40px;margin:0 10px;padding:0;font-size:16px;letter-spacing:0;text-transform:none;cursor:pointer}
+.tpager button.is-on{background:none;color:#000;text-decoration:underline;text-underline-offset:6px}
+.tpager button:disabled{opacity:.35;cursor:default}
+@media (max-width:767px){.tlist{padding:100px 0}.tlist .wrap{padding:0 16px}.tlist__grid{grid-template-columns:1fr;gap:32px}.tl-item{min-height:0}}

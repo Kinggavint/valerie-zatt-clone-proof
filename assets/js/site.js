@@ -132,3 +132,19 @@ document.querySelectorAll('[data-bslider]').forEach(function(s){
     a.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
   });
 })();
+
+(function(){
+  var g=document.querySelector('[data-tpaginate]'); if(!g) return;
+  var per=+g.dataset.tpaginate,items=[].slice.call(g.children),pager=document.querySelector('.tpager'),page=0;
+  items.forEach(function(li){var b=li.querySelector('.tl-item__more');if(b)b.addEventListener('click',function(){li.querySelector('.tl-item__body').textContent=li.dataset.full;});});
+  function draw(){
+    var pages=Math.ceil(items.length/per);
+    items.forEach(function(li,k){li.hidden=Math.floor(k/per)!==page;});
+    pager.innerHTML='';
+    function mk(txt,target,cls,dis,label){var x=document.createElement('button');x.type='button';x.innerHTML=txt;if(cls)x.className=cls;if(label)x.setAttribute('aria-label',label);if(dis)x.disabled=true;else x.addEventListener('click',function(){page=target;draw();});return x;}
+    pager.appendChild(mk('&laquo;',page-1,'pg-arrow',page===0,'Previous page'));
+    for(var p=0;p<pages;p++)pager.appendChild(mk(p+1,p,p===page?'is-on':'',false));
+    pager.appendChild(mk('&raquo;',page+1,'pg-arrow',page===pages-1,'Next page'));
+  }
+  draw();
+})();

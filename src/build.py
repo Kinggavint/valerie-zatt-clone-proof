@@ -383,13 +383,13 @@ def r_properties_list(s, p):
 
 def r_testimonials_list(s, p):
     items = []
-    for pp in PAGES.values():
-        for ss in pp['sections']:
-            if ss['type'] == 'testimonials_slider':
-                for i in ss['items']:
-                    if i['text'] not in [x['text'] for x in items]: items.append(i)
-    li = ''.join(f'<li class="tl-item"><blockquote>&ldquo;{E(i["text"])}&rdquo;</blockquote><p class="label">{E(i["author"])}</p></li>' for i in items)
-    return f'<section class="sec tlist" id="main-content"><div class="wrap"><ul class="tlist__grid">{li}</ul></div></section>'
+    for ss in PAGES['/']['sections']:
+        if ss['type'] == 'testimonials_slider':
+            items = list(ss['items'])
+    def trunc(t):
+        return t if len(t) <= 249 else t[:250].rstrip() + '...'
+    li = ''.join(f'<li class="tl-item" data-full="{E(i["text"])}"><div class="tl-item__body">{E(trunc(i["text"]))}{" <button type=button class=tl-item__more>read more</button>" if len(i["text"]) > 249 else ""}</div><p class="tl-item__author">{E(i["author"])}</p></li>' for i in items)
+    return f'<section class="sec tlist" id="main-content"><div class="wrap"><ul class="tlist__grid" data-tpaginate="4">{li}</ul><nav class="pager tpager" aria-label="Testimonial pages"></nav></div></section>'
 
 def r_terms(s, p):
     return f'<section class="sec"><div class="wrap prose prose--wide">{TERMS_HTML}</div></section>'
