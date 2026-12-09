@@ -331,6 +331,7 @@ def r_poi_placeholder(s, p):
     sc = ''.join(f'<div class="nscore"><div class="nscore__chart" style="--p:{E(v)}%"><span>{E(v)}</span></div><div><h6>{E(t)}</h6><small>{E(l)}</small></div></div>' for v, t, l in d['scores'])
     rows = ''.join(f'<tr><td><span class="npoi__name">{E(n)}</span>{("<span class=npoi__addr>" + E(a) + "</span>") if a else ""}</td><td>{E(c)}</td><td>{E(mi)} miles</td><td>{E(rv)}</td><td>{E(rt)}</td></tr>' for n, a, c, mi, rv, rt in d["rows"][:10])
     return f'''<section class="sec poi"><div class="wrap"><h2 class="h2">{E(d["title"])}</h2><p class="poi__lead">{E(d["desc"])}</p><div class="nscores">{sc}</div>
+<h3 class="npoi__title">Points of Interest</h3><div class="npoi__chips" aria-label="Business categories"><button type="button" class="npoi__chip is-on" disabled>All</button><button type="button" class="npoi__chip" disabled>Restaurants</button><button type="button" class="npoi__chip" disabled>Shopping</button><button type="button" class="npoi__chip" disabled>Active</button><button type="button" class="npoi__chip" disabled>Beauty</button><button type="button" class="npoi__chip" disabled>Nightlife</button></div>
 <div class="npoi"><table class="npoi__table"><thead><tr><th>Name</th><th>Category</th><th>Distance</th><th>Reviews</th><th>Rating</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>'''
 
 def r_map_placeholder(s, p):

@@ -953,3 +953,16 @@ body.page-home-valuation main>section:nth-of-type(6){min-height:1290px}
  body.page-home-valuation main>section:nth-of-type(5){min-height:1542px}
  body.page-home-valuation main>section:nth-of-type(6){min-height:1687px}
 }
+/* v3 neighborhood pages: Points of Interest heading, static category chips, intro text height */
+.npoi__title{font-family:var(--head);font-size:32px;line-height:35.84px;text-transform:uppercase;margin:64px 0 16px;text-align:center}
+.npoi__chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 32px}
+.npoi__chip{background:none;border:1px solid #000;border-radius:500px;padding:10px 22px;font:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#000;opacity:1}
+.npoi__chip.is-on{background:#000;color:#fff}
+body.page-neighborhoods-la-jolla main>section:nth-of-type(2){min-height:1807px}
+body.page-neighborhoods-del-mar main>section:nth-of-type(2){min-height:1774px}
+body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:1758px}
+@media (max-width:767px){
+ body.page-neighborhoods-la-jolla main>section:nth-of-type(2){min-height:2455px}
+ body.page-neighborhoods-del-mar main>section:nth-of-type(2){min-height:2624px}
+ body.page-neighborhoods-pacific-beach main>section:nth-of-type(2){min-height:2399px}
+}
