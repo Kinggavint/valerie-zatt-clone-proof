@@ -275,3 +275,4 @@ h1,h2,h3,h4,.h1,.h2,.h3{font-family:var(--head);font-weight:400;text-transform:u
 .sidemenu{visibility:hidden;transition:transform .35s,visibility .35s}.sidemenu.is-open{visibility:visible}
 .hero__content>*{min-width:0}
 @media (max-width:1024px){.agent__grid{grid-template-columns:1fr}.agent__grid>*{min-width:0}}
+@media (max-width:767px){.stat__value{font-size:48px}.stats__list>*{min-width:0}}
